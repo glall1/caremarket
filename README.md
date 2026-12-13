@@ -4,55 +4,68 @@
 
 ### 1. Who is your intended user?
 
-My intended users are small business consultants and healthcare entrepreneurs who are considering opening or advising a healthcare business in Miami-Dade County. A typical user wants to understand where healthcare services are lacking and assess local economic conditions before making a business decision.
+My intended users are small business consultants and healthcare entrepreneurs who are considering opening or advising a healthcare business in South Florida, specifically Miami-Dade, Broward, and Palm Beach counties. A typical user wants to understand where healthcare services are lacking, assess local economic conditions, and compare potential business opportunities across the three counties.
 
 My external tester will be a former colleague from the Florida SBDC at FIU, who advises small business clients on similar decisions.
 
 ### 2. What does the user choose or type, and what do they see?
 
-The user types a healthcare business idea in plain language, such as "I want to open a dental clinic." They can also select a healthcare type (Primary Care, Dental, or Mental Health) from a dropdown.
+The user types a healthcare business idea in plain language, such as "I want to open a pediatric dental clinic in Broward." They can also use two manual filters:
+
+- A county selector with Miami-Dade, Broward, Palm Beach, or all three counties.
+- A healthcare type dropdown with Primary Care, Dental, or Mental Health.
 
 The application then displays:
 
-- A table of matching HRSA healthcare shortage designations and their shortage scores.
-- Key economic indicators for Miami-Dade County, including median household income, unemployment rate, poverty rate, and the percentage of residents without health insurance.
-- An interactive chart comparing shortage scores across matching healthcare shortage designations.
-- A short, plain-language summary explaining what the results may mean for the user's business idea.
+- A table of matching HRSA healthcare shortage designations, including their shortage scores and respective counties.
+- An interactive chart comparing healthcare shortage scores across the selected counties.
+- A separate panel of economic indicators for each selected county, including median household income, unemployment rate, poverty rate, and the percentage of residents without health insurance. These indicators are displayed separately because they use different units of measurement than healthcare shortage scores.
+- A short, plain-language summary explaining which counties may offer promising opportunities based on the selected healthcare and economic indicators.
+
+CareMarket is intended to support preliminary market research rather than determine whether a healthcare business will succeed.
 
 ### 3. Which table holds real data, and where does it come from?
 
 Both tables hold real, publicly available data.
 
-- **healthcare_shortages:** Health Professional Shortage Area (HPSA) data from the Health Resources and Services Administration (HRSA). The data includes designation name, healthcare type, designation type, HPSA score, status, and county FIPS code.
+- **healthcare_shortages:** Health Professional Shortage Area (HPSA) data from the Health Resources and Services Administration (HRSA). The data includes designation name, healthcare type, designation type, HPSA score, status, and county FIPS code for designations in Miami-Dade, Broward, and Palm Beach counties.
 
-  Source: [HRSA Healthcare Shortage Data](https://data.hrsa.gov/data/download?titleFilter=Shortage+Areas)
+- **county_demographics:** U.S. Census Bureau 2024 American Community Survey (ACS) 5-Year Estimates, Table DP03 (Selected Economic Characteristics). The table contains one row per county, covering household income, employment, poverty, and health insurance coverage for Miami-Dade, Broward, and Palm Beach.
 
-- **county_demographics:** U.S. Census Bureau 2024 American Community Survey (ACS) 5-Year Estimates, Table DP03 (Selected Economic Characteristics). The data includes household income, employment, poverty, and health insurance coverage for Miami-Dade County.
+**Data sources:**
 
-  Source: [U.S. Census Bureau – DP03](https://data.census.gov/table/ACSDP5Y2024.DP03?g=050XX00US12086)
+- [HRSA Healthcare Shortage Data](https://data.hrsa.gov/data/download?titleFilter=Shortage+Areas)
+- [Census DP03 – Miami-Dade County](https://data.census.gov/table/ACSDP5Y2024.DP03?g=050XX00US12086)
+- [Census DP03 – Broward County](https://data.census.gov/table/ACSDP5Y2024.DP03?g=050XX00US12011)
+- [Census DP03 – Palm Beach County](https://data.census.gov/table/ACSDP5Y2024.DP03?g=050XX00US12099)
 
 ### 4. Which two tables provide the answer, and how are they connected?
 
-The `healthcare_shortages` and `county_demographics` tables are joined using `county_fips` as their common identifier.
+The two tables, `healthcare_shortages` and `county_demographics`, are joined using `county_fips` as their common identifier.
 
-Each healthcare shortage designation is linked to the economic and demographic profile of Miami-Dade County using its five-digit FIPS code (12086).
+Each healthcare shortage designation is linked to the economic profile of its respective county using the following five-digit FIPS codes:
 
-This allows users to examine healthcare shortages alongside county-level economic conditions, providing additional context when evaluating potential business opportunities.
+- Miami-Dade: 12086
+- Broward: 12011
+- Palm Beach: 12099
+
+This allows users to identify where healthcare services are lacking, understand the economic conditions of each county, and compare potential opportunities across the three counties.
 
 ### 5. What does AI do for the user?
 
-AI interprets the user's plain-language business idea and converts it into relevant search filters, such as healthcare type, designation type, and minimum shortage score.
+AI interprets the user's plain-language business idea and converts it into relevant search filters that the application can use, including:
 
-It also generates a short summary of the results in accessible business language that a small business consultant could share with a client.
+- County preference (for example, Broward).
+- Healthcare type (for example, Dental).
+- Designation type (for example, geographic area or facility).
+- Minimum shortage score.
 
-The purpose of AI is to make the data easier to navigate and interpret, helping users conduct preliminary market research and make more informed business decisions.
+If the user does not specify a county, the application searches all three counties.
 
-If the AI request fails, users can still explore the data using the manual dropdown filters.
+AI also generates a short, plain-language interpretation of the results that a small business consultant can share with a client. The purpose of AI is to make the data easier to navigate and interpret, helping users conduct preliminary market research and make more informed business decisions.
 
-Write your plan here and commit it before any code.
+If the AI request fails, users can still explore the data using the manual county and healthcare type dropdowns.
 
-## How to use it
+### Plan Revision
 
-1. Open this folder in a terminal.
-2. `uv sync`
-3. `uv run marimo run <your-notebook>.py`, with the path to your notebook in place of `<your-notebook>.py`, angle brackets included.
+Following feedback from my professor, I expanded the original geographic scope from Miami-Dade County to include Broward and Palm Beach counties. This makes the SQL join more meaningful by connecting healthcare shortage designations to different county-level economic profiles and allowing users to compare potential healthcare business opportunities across South Florida.
