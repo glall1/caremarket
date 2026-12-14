@@ -1,0 +1,221 @@
+hpsa_id,designation_name,healthcare_type,designation_type,hpsa_type_code,hpsa_score,status,status_group,county_fips,designation_population,provider_shortage_fte,source
+112999126M,Low Income - Norland,Primary Care,HPSA Population,Hpsa Pop,14,Withdrawn,Historical,12086,11308.0,3.77,HRSA detailed CSV
+1129991268,Polk City/Eva,Primary Care,Geographic HPSA,Hpsa Geo,0,Withdrawn,Historical,12099,26201.0,5.9,HRSA detailed CSV
+112999124U,Low Income - Boca Raton,Primary Care,HPSA Population,Hpsa Pop,17,Withdrawn,Historical,12099,4925.0,1.24,HRSA detailed CSV
+112999124T,Low Income - Greenacres,Primary Care,HPSA Population,Hpsa Pop,16,Withdrawn,Historical,12099,19300.0,6.03,HRSA detailed CSV
+112999124J,Low Income - Catonment,Primary Care,HPSA Population,Hpsa Pop,0,Withdrawn,Historical,12011,0.0,,HRSA detailed CSV
+112999124H,Low Income - Sunrise,Primary Care,HPSA Population,Hpsa Pop,15,Withdrawn,Historical,12011,14273.0,3.56,HRSA detailed CSV
+1129762457,LI – Fontainebleau/Olympia Heights,Primary Care,HPSA Population,Hpsa Pop,16,Proposed For Withdrawal,Current,12086,55599.0,13.6133,HRSA detailed CSV
+1129396275,LI-Liberty City,Primary Care,HPSA Population,Hpsa Pop,18,Designated,Current,12086,52360.0,12.3638,HRSA detailed CSV
+1129208979,LI - Coral Springs,Primary Care,HPSA Population,Hpsa Pop,17,Withdrawn,Historical,12011,57721.0,13.69,HRSA detailed CSV
+1128110512,LI - Kendall,Primary Care,HPSA Population,Hpsa Pop,16,Withdrawn,Historical,12086,40536.0,9.9271,HRSA detailed CSV
+1128080590,LI-Hialeah Garden,Primary Care,HPSA Population,Hpsa Pop,18,Proposed For Withdrawal,Current,12086,121819.0,29.6258,HRSA detailed CSV
+1127999864,LI-Hallandale/Miramar,Primary Care,HPSA Population,Hpsa Pop,13,Proposed For Withdrawal,Current,12011,52776.0,16.8244,HRSA detailed CSV
+1129991292,Low Income - North Beach,Primary Care,HPSA Population,Hpsa Pop,16,Withdrawn,Historical,12086,23120.0,4.21,HRSA detailed CSV
+1129991290,Low Income - Bond Community,Primary Care,HPSA Population,Hpsa Pop,0,Withdrawn,Historical,12011,15178.0,,HRSA detailed CSV
+112999128Z,Low Income - Lauderhill/Plantation,Primary Care,HPSA Population,Hpsa Pop,0,Withdrawn,Historical,12011,36326.0,9.1,HRSA detailed CSV
+112999128W,Low Income - Davie,Primary Care,HPSA Population,Hpsa Pop,0,Withdrawn,Historical,12011,14337.0,2.2,HRSA detailed CSV
+112999126Q,Low Income - North Miami Beach,Primary Care,HPSA Population,Hpsa Pop,16,Withdrawn,Historical,12086,14404.0,2.5,HRSA detailed CSV
+112999121Z,Low Income - North Lake County,Primary Care,HPSA Population,Hpsa Pop,0,Withdrawn,Historical,12086,32498.0,,HRSA detailed CSV
+1129991219,West Palm Beach,Primary Care,Geographic HPSA,Hpsa Geo,0,Withdrawn,Historical,12099,16506.0,0.0,HRSA detailed CSV
+1129991207,Southern Dade (Homestead),Primary Care,Geographic HPSA,Hpsa Geo,0,Withdrawn,Historical,12086,97182.0,,HRSA detailed CSV
+1129987823,LI - Coral Springs/Margate,Primary Care,HPSA Population,Hpsa Pop,15,Proposed For Withdrawal,Current,12011,77798.0,17.6506,HRSA detailed CSV
+1129848805,LI - Golden Glades,Primary Care,HPSA Population,Hpsa Pop,18,Proposed For Withdrawal,Current,12086,61424.0,16.7818,HRSA detailed CSV
+1128675661,Low Income - Boynton Beach,Primary Care,HPSA Population,Hpsa Pop,18,Withdrawn,Historical,12099,16380.0,5.36,HRSA detailed CSV
+1128571517,LI - Pompano Beach,Primary Care,HPSA Population,Hpsa Pop,19,Withdrawn,Historical,12011,28510.0,8.8908,HRSA detailed CSV
+1128540734,LI-Biscayne Park,Primary Care,HPSA Population,Hpsa Pop,9,Proposed For Withdrawal,Current,12086,34722.0,3.6509,HRSA detailed CSV
+1128341249,LI - Flamingo Pines,Primary Care,HPSA Population,Hpsa Pop,20,Proposed For Withdrawal,Current,12011,8735.0,2.91,HRSA detailed CSV
+1128299342,LI-Little Haiti,Primary Care,HPSA Population,Hpsa Pop,18,Designated,Current,12086,16745.0,4.124,HRSA detailed CSV
+1128285306,LI - Naranja,Primary Care,HPSA Population,Hpsa Pop,18,Proposed For Withdrawal,Current,12086,3186.0,1.06,HRSA detailed CSV
+1129991230,Model Cities,Primary Care,Geographic HPSA,Hpsa Geo,0,Withdrawn,Historical,12086,135973.0,,HRSA detailed CSV
+112999122Q,Low Income - Hialeah,Primary Care,HPSA Population,Hpsa Pop,0,Withdrawn,Historical,12086,0.0,,HRSA detailed CSV
+112999122D,Low Income - Haines City,Primary Care,HPSA Population,Hpsa Pop,0,Withdrawn,Historical,12086,18705.0,,HRSA detailed CSV
+1129991228,Low Income - South Beach,Primary Care,HPSA Population,Hpsa Pop,0,Withdrawn,Historical,12086,0.0,0.0,HRSA detailed CSV
+1129991223,Wynwood,Primary Care,Geographic HPSA,Hpsa Geo,0,Withdrawn,Historical,12086,0.0,,HRSA detailed CSV
+1129991222,Belle Glade/Pahokee,Primary Care,Geographic HPSA,Hpsa Geo,0,Withdrawn,Historical,12099,38572.0,,HRSA detailed CSV
+1128831187,Low Income - Sweetwater,Primary Care,HPSA Population,Hpsa Pop,12,Withdrawn,Historical,12086,137193.0,35.08,HRSA detailed CSV
+112999124G,Low Income - Hallandale/Miramar,Primary Care,HPSA Population,Hpsa Pop,17,Withdrawn,Historical,12011,31338.0,9.85,HRSA detailed CSV
+112999124E,Low Income - Hollywood/Dania,Primary Care,HPSA Population,Hpsa Pop,0,Withdrawn,Historical,12011,54756.0,3.6,HRSA detailed CSV
+112999124D,Low Income - Hallandale,Primary Care,HPSA Population,Hpsa Pop,0,Withdrawn,Historical,12011,8689.0,,HRSA detailed CSV
+112999124B,Low Income - Dania,Primary Care,HPSA Population,Hpsa Pop,0,Withdrawn,Historical,12011,8077.0,,HRSA detailed CSV
+1129206291,LI – Santaluces,Primary Care,HPSA Population,Hpsa Pop,17,Proposed For Withdrawal,Current,12099,4287.0,1.43,HRSA detailed CSV
+1128914050,LI - BOCA RATON,Primary Care,HPSA Population,Hpsa Pop,13,Proposed For Withdrawal,Current,12099,4689.0,0.77,HRSA detailed CSV
+1128856239,LI-Norland,Primary Care,HPSA Population,Hpsa Pop,11,Proposed For Withdrawal,Current,12086,21228.0,6.455,HRSA detailed CSV
+1127934355,LI – Eastern Davie,Primary Care,HPSA Population,Hpsa Pop,18,Proposed For Withdrawal,Current,12011,7784.0,2.59,HRSA detailed CSV
+1126672852,LI - West Palm Beach,Primary Care,HPSA Population,Hpsa Pop,15,Proposed For Withdrawal,Current,12099,124029.0,25.3822,HRSA detailed CSV
+1126660133,LI - Homestead,Primary Care,HPSA Population,Hpsa Pop,15,Proposed For Withdrawal,Current,12086,93616.0,21.798,HRSA detailed CSV
+1126650926,LI-Wynwood,Primary Care,HPSA Population,Hpsa Pop,13,Proposed For Withdrawal,Current,12086,44390.0,10.387,HRSA detailed CSV
+1126213970,LI - Fort Lauderdale,Primary Care,HPSA Population,Hpsa Pop,19,Withdrawn,Historical,12011,171513.0,43.7621,HRSA detailed CSV
+1125905149,LI - Eastern Delray Beach,Primary Care,HPSA Population,Hpsa Pop,16,Proposed For Withdrawal,Current,12099,5656.0,1.89,HRSA detailed CSV
+1125865302,LI-Opa Locka,Primary Care,HPSA Population,Hpsa Pop,18,Withdrawn,Historical,12086,59827.0,18.58,HRSA detailed CSV
+1124972072,LI - Sunrise/Plantation,Primary Care,HPSA Population,Hpsa Pop,15,Proposed For Withdrawal,Current,12011,96976.0,21.4099,HRSA detailed CSV
+1122593283,LI - Doral/Medley,Primary Care,HPSA Population,Hpsa Pop,14,Proposed For Withdrawal,Current,12086,20202.0,4.2271,HRSA detailed CSV
+1122584981,LI - Margate,Primary Care,HPSA Population,Hpsa Pop,18,Withdrawn,Historical,12011,44622.0,14.52,HRSA detailed CSV
+1122568157,LI - Eastern Boynton Beach,Primary Care,HPSA Population,Hpsa Pop,18,Proposed For Withdrawal,Current,12099,14765.0,4.454,HRSA detailed CSV
+1122446939,LI - Davie/Hollywood/Dania,Primary Care,HPSA Population,Hpsa Pop,18,Withdrawn,Historical,12011,90574.0,23.32,HRSA detailed CSV
+1122419028,LI - Tamiami,Primary Care,HPSA Population,Hpsa Pop,14,Proposed For Withdrawal,Current,12086,13435.0,2.4558,HRSA detailed CSV
+1121076685,LI – Eastern Pembroke Pines,Primary Care,HPSA Population,Hpsa Pop,15,Proposed For Withdrawal,Current,12011,13850.0,2.9736,HRSA detailed CSV
+1121033108,LI - Miami Beach,Primary Care,HPSA Population,Hpsa Pop,14,Proposed For Withdrawal,Current,12086,9065.0,0.8252,HRSA detailed CSV
+1126291029,LI - Deerfield Beach,Primary Care,HPSA Population,Hpsa Pop,18,Proposed For Withdrawal,Current,12011,32148.0,9.3692,HRSA detailed CSV
+1125212465,LI - Opa Locka,Primary Care,HPSA Population,Hpsa Pop,18,Proposed For Withdrawal,Current,12086,72961.0,17.2303,HRSA detailed CSV
+1125137609,LI/MFW - Belle Glade/Pahokee,Primary Care,HPSA Population,Hpsa Pop,16,Designated,Current,12099,17388.0,3.7421,HRSA detailed CSV
+1123172900,Florida Atlantic University,Primary Care,Federally Qualified Health Center,FQHC,14,Designated,Current,12099,370126.0,,HRSA detailed CSV
+1123152425,LI - Delray Beach,Primary Care,HPSA Population,Hpsa Pop,18,Withdrawn,Historical,12099,17854.0,5.18,HRSA detailed CSV
+1121591415,LI-Greenacres,Primary Care,HPSA Population,Hpsa Pop,17,Withdrawn,Historical,12099,31234.0,10.26,HRSA detailed CSV
+1121299864,LI-North Miami Beach,Primary Care,HPSA Population,Hpsa Pop,10,Proposed For Withdrawal,Current,12086,19245.0,3.0645,HRSA detailed CSV
+1121181674,LI - Pompano Beach,Primary Care,HPSA Population,Hpsa Pop,18,Proposed For Withdrawal,Current,12011,43383.0,12.895,HRSA detailed CSV
+1127521154,LI-West Perrine,Primary Care,HPSA Population,Hpsa Pop,15,Proposed For Withdrawal,Current,12086,35597.0,9.983,HRSA detailed CSV
+1125437805,LI-Little Havana,Primary Care,HPSA Population,Hpsa Pop,14,Proposed For Withdrawal,Current,12086,155258.0,36.5019,HRSA detailed CSV
+1125220326,Low Income - Fort Lauderdale,Primary Care,HPSA Population,Hpsa Pop,14,Withdrawn,Historical,12011,142249.0,42.25,HRSA detailed CSV
+1124003910,LI - Lantana/Lake Worth,Primary Care,HPSA Population,Hpsa Pop,18,Proposed For Withdrawal,Current,12099,45466.0,11.61,HRSA detailed CSV
+1123910811,Low Income - Lantana/Lake Worth,Primary Care,HPSA Population,Hpsa Pop,13,Withdrawn,Historical,12099,45791.0,12.21,HRSA detailed CSV
+1123771102,LI - Western Delray Beach/Kings Point,Primary Care,HPSA Population,Hpsa Pop,16,Proposed For Withdrawal,Current,12099,13660.0,3.8066,HRSA detailed CSV
+1123750795,LI - Southwest Dade,Primary Care,HPSA Population,Hpsa Pop,18,Proposed For Withdrawal,Current,12086,17028.0,5.53,HRSA detailed CSV
+1123694898,LI - West Miami/Coral Terrace,Primary Care,HPSA Population,Hpsa Pop,8,Proposed For Withdrawal,Current,12086,19729.0,0.4493,HRSA detailed CSV
+1123381166,LI - Hollywood/Dania Beach,Primary Care,HPSA Population,Hpsa Pop,15,Proposed For Withdrawal,Current,12011,69159.0,13.3576,HRSA detailed CSV
+1127873384,LI-Wynwood Park,Primary Care,HPSA Population,Hpsa Pop,14,Designated,Current,12086,11122.0,0.9368,HRSA detailed CSV
+1127672151,LI-Hollywood/Dania Beach,Primary Care,HPSA Population,Hpsa Pop,15,Designated,Current,12011,65739.0,11.7546,HRSA detailed CSV
+1126601031,LI - Kendale Lakes/The Hammocks,Primary Care,HPSA Population,Hpsa Pop,14,Proposed For Withdrawal,Current,12086,43324.0,6.9044,HRSA detailed CSV
+1125799846,LI - Ft Lauderdale/Oakland Park,Primary Care,HPSA Population,Hpsa Pop,16,Proposed For Withdrawal,Current,12011,118364.0,26.7065,HRSA detailed CSV
+1125475228,LI - Sunrise,Primary Care,HPSA Population,Hpsa Pop,12,Withdrawn,Historical,12011,21284.0,4.4341,HRSA detailed CSV
+1124651355,LI - Greenacres,Primary Care,HPSA Population,Hpsa Pop,17,Proposed For Withdrawal,Current,12099,29455.0,9.51,HRSA detailed CSV
+1124468943,LI - Western Boynton Beach,Primary Care,HPSA Population,Hpsa Pop,16,Proposed For Withdrawal,Current,12099,12079.0,3.58,HRSA detailed CSV
+1124104032,LI-North Beach,Primary Care,HPSA Population,Hpsa Pop,12,Proposed For Withdrawal,Current,12086,17079.0,5.26,HRSA detailed CSV
+1122208170,LI-Deerfield Beach,Primary Care,HPSA Population,Hpsa Pop,19,Withdrawn,Historical,12011,34660.0,10.3,HRSA detailed CSV
+1122580561,ICE Health Service Corps Krome Service Processing Center,Primary Care,Correctional Facility,PRSN,6,Designated,Current,12086,7532.0,6.43,HRSA facility DBF
+1124507743,FDC-Miami,Primary Care,Correctional Facility,PRSN,12,Designated,Current,12086,1637.0,1.64,HRSA facility DBF
+112999124P,BORINQUEN HEALTH CARE CENTER INC,Primary Care,Federally Qualified Health Center,FQHC,17,Designated,Current,12086,352134.0,,HRSA facility DBF
+112999125A,NORTH BROWARD HOSPITAL DISTRICT,Primary Care,Federally Qualified Health Center,FQHC,22,Designated,Current,12011,137128.0,,HRSA facility DBF
+112999125Q,MIAMI BEACH COMMUNITY HEALTH CENTER INC,Primary Care,Federally Qualified Health Center,FQHC,17,Designated,Current,12086,257780.0,,HRSA facility DBF
+112999128L,Miccosukee Health Department,Primary Care,"Indian Health Service, Tribal Health, and Urban Indian Health Organizations",ITU,16,Designated,Current,12086,2466.0,,HRSA facility DBF
+112999129X,CARE RESOURCE COMMUNITY HEALTH CENTERS INC,Primary Care,Federally Qualified Health Center,FQHC,19,Designated,Current,12086,723472.0,,HRSA facility DBF
+11299912AD,FOUNDCARE,Primary Care,Federally Qualified Health Center,FQHC,19,Designated,Current,12099,194120.0,,HRSA facility DBF
+1127958329,FCI - Miami,Primary Care,Correctional Facility,PRSN,12,Designated,Current,12086,1115.0,1.12,HRSA facility DBF
+112999121K,"EMPOWER ""U"", INC.",Primary Care,Federally Qualified Health Center,FQHC,21,Designated,Current,12086,182529.0,,HRSA facility DBF
+112999121L,CENTER FOR FAMILY &amp; CHILD ENRICHMENT INC,Primary Care,Federally Qualified Health Center,FQHC,19,Designated,Current,12086,192530.0,,HRSA facility DBF
+112999122J,"BROWARD COMMUNITY AND FAMILY HEALTH CENTERS, INC.",Primary Care,Federally Qualified Health Center,FQHC,22,Designated,Current,12011,313688.0,,HRSA facility DBF
+112999124Q,"COMMUNITY HEALTH OF SOUTH FLORIDA, INC.",Primary Care,Federally Qualified Health Center,FQHC,19,Designated,Current,12086,197364.0,,HRSA facility DBF
+112999124V,JESSIE TRICE COMMUNITY HEALTH SYSTEM INC,Primary Care,Federally Qualified Health Center,FQHC,21,Designated,Current,12086,245594.0,,HRSA facility DBF
+1127235204,CF-Homestead Correctional Institution,Primary Care,Correctional Facility,PRSN,6,Designated,Current,12086,917.0,0.72,HRSA facility DBF
+112999124W,"FLORIDA COMMUNITY HEALTH CENTERS, INC.",Primary Care,Federally Qualified Health Center,FQHC,19,Designated,Current,12099,122314.0,,HRSA facility DBF
+112999126Y,CITRUS HEALTH NETWORK INC,Primary Care,Federally Qualified Health Center,FQHC,17,Designated,Current,12086,369356.0,,HRSA facility DBF
+11299912AX,"GENESIS COMMUNITY HEALTH, INC.",Primary Care,Federally Qualified Health Center,FQHC,21,Designated,Current,12099,185131.0,,HRSA facility DBF
+1122073028,CF-Dade Correctional Institution,Primary Care,Correctional Facility,PRSN,3,Designated,Current,12086,1925.0,0.92,HRSA facility DBF
+1129991217,HEALTH CARE DISTRICT OF PALM BEACH COUNTY,Primary Care,Federally Qualified Health Center,FQHC,19,Designated,Current,12099,269778.0,,HRSA facility DBF
+112999121P,CAMILLUS HEALTH CONCERN INC,Primary Care,Federally Qualified Health Center,FQHC,19,Designated,Current,12086,165061.0,,HRSA facility DBF
+112999128K,HOLLYWOOD HEALTH CENTER,Primary Care,"Indian Health Service, Tribal Health, and Urban Indian Health Organizations",ITU,19,Designated,Current,12011,21171.0,,HRSA facility DBF
+11299912AU,BANYAN COMMUNITY HEALTH CENTER INC,Primary Care,Federally Qualified Health Center,FQHC,17,Designated,Current,12086,391623.0,,HRSA facility DBF
+6129991245,LI - West Palm Beach,Dental,HPSA Population,Hpsa Pop,14,Withdrawn,Historical,12099,97775.0,23.54,HRSA detailed CSV
+6129796894,LI - Opa Locka,Dental,HPSA Population,Hpsa Pop,17,Proposed For Withdrawal,Current,12086,64780.0,15.49,HRSA detailed CSV
+6129418102,Low Income - Pompano Beach,Dental,HPSA Population,Hpsa Pop,16,Withdrawn,Historical,12011,19028.0,4.4,HRSA detailed CSV
+6129297020,LI-South Miami-Dade,Dental,HPSA Population,Hpsa Pop,16,Withdrawn,Historical,12086,160166.0,33.46,HRSA detailed CSV
+6129211084,Florida Atlantic University,Dental,Federally Qualified Health Center,FQHC,15,Designated,Current,12099,454598.0,,HRSA detailed CSV
+6129991299,LI - South Beach,Dental,HPSA Population,Hpsa Pop,13,Withdrawn,Historical,12086,15473.0,2.07,HRSA detailed CSV
+6129991298,LI - North Beach,Dental,HPSA Population,Hpsa Pop,19,Withdrawn,Historical,12086,17296.0,4.32,HRSA detailed CSV
+6129991237,Homestead,Dental,Geographic HPSA,Hpsa Geo,0,Withdrawn,Historical,12086,0.0,,HRSA detailed CSV
+6127037335,LI - Norland,Dental,HPSA Population,Hpsa Pop,15,Proposed For Withdrawal,Current,12086,25665.0,5.25,HRSA detailed CSV
+6126921777,LI - Hialeah,Dental,HPSA Population,Hpsa Pop,19,Proposed For Withdrawal,Current,12086,129842.0,26.46,HRSA detailed CSV
+6126311036,LI - North Miami,Dental,HPSA Population,Hpsa Pop,19,Proposed For Withdrawal,Current,12086,32837.0,6.83,HRSA detailed CSV
+6125851247,LI - Deerfield Beach,Dental,HPSA Population,Hpsa Pop,17,Proposed For Withdrawal,Current,12011,31289.0,7.34,HRSA detailed CSV
+6123531047,LI-NE Miami Dade,Dental,HPSA Population,Hpsa Pop,19,Withdrawn,Historical,12086,235562.0,53.18,HRSA detailed CSV
+6122494151,LI - Little Havana,Dental,HPSA Population,Hpsa Pop,19,Proposed For Withdrawal,Current,12086,147783.0,31.935,HRSA detailed CSV
+6121983433,LI – Hallandale/West Park,Dental,HPSA Population,Hpsa Pop,17,Proposed For Withdrawal,Current,12011,34053.0,7.94,HRSA detailed CSV
+6129991209,Belle Glade/Pahokee,Dental,Geographic HPSA,Hpsa Geo,0,Withdrawn,Historical,12099,34725.0,,HRSA detailed CSV
+6129956034,LI-Norland,Dental,HPSA Population,Hpsa Pop,17,Withdrawn,Historical,12086,13462.0,3.37,HRSA detailed CSV
+6128922241,LI - Belle Glade,Dental,HPSA Population,Hpsa Pop,23,Proposed For Withdrawal,Current,12099,21753.0,4.11,HRSA detailed CSV
+6127915602,LI-Wynwood,Dental,HPSA Population,Hpsa Pop,19,Proposed For Withdrawal,Current,12086,51865.0,12.42,HRSA detailed CSV
+6127866313,LI - Eastern Davie,Dental,HPSA Population,Hpsa Pop,17,Proposed For Withdrawal,Current,12011,7784.0,1.95,HRSA detailed CSV
+6127579107,LI - Doral,Dental,HPSA Population,Hpsa Pop,13,Proposed For Withdrawal,Current,12086,20045.0,2.908,HRSA detailed CSV
+6124047506,Li-West Palm Beach,Dental,HPSA Population,Hpsa Pop,16,Withdrawn,Historical,12099,249623.0,53.39,HRSA detailed CSV
+6123947001,LI-South Broward,Dental,HPSA Population,Hpsa Pop,17,Withdrawn,Historical,12011,76060.0,15.7,HRSA detailed CSV
+6122818171,LI - Sweetwater,Dental,HPSA Population,Hpsa Pop,17,Withdrawn,Historical,12086,107236.0,25.03,HRSA detailed CSV
+6122797806,LI - Greenacres,Dental,HPSA Population,Hpsa Pop,17,Proposed For Withdrawal,Current,12099,59964.0,13.809,HRSA detailed CSV
+6121313361,LI-Boynton Beach,Dental,HPSA Population,Hpsa Pop,15,Proposed For Withdrawal,Current,12099,116500.0,25.382,HRSA detailed CSV
+6121046214,LI - Aventura,Dental,HPSA Population,Hpsa Pop,13,Proposed For Withdrawal,Current,12086,4790.0,0.71,HRSA detailed CSV
+6129991219,Poverty/Migrant Farmworker - Homestead,Dental,HPSA Population,Hpsa Pop,0,Withdrawn,Historical,12086,7613.0,,HRSA detailed CSV
+6129991218,Model Cities,Dental,Geographic HPSA,Hpsa Geo,0,Withdrawn,Historical,12086,0.0,,HRSA detailed CSV
+6129991214,West Palm Beach,Dental,Geographic HPSA,Hpsa Geo,0,Withdrawn,Historical,12099,11649.0,,HRSA detailed CSV
+6128077144,LI-Opa Locka,Dental,HPSA Population,Hpsa Pop,19,Withdrawn,Historical,12086,59827.0,14.25,HRSA detailed CSV
+6126765544,LI - Ft Lauderdale-Oakland Park,Dental,HPSA Population,Hpsa Pop,17,Proposed For Withdrawal,Current,12011,118364.0,25.1921,HRSA detailed CSV
+6126657795,LI-North Miami Beach,Dental,HPSA Population,Hpsa Pop,15,Proposed For Withdrawal,Current,12086,24396.0,5.63,HRSA detailed CSV
+6124544073,LI-Little Haiti,Dental,HPSA Population,Hpsa Pop,20,Designated,Current,12086,16745.0,4.19,HRSA detailed CSV
+6124474106,LI - Sunrise/Plantation,Dental,HPSA Population,Hpsa Pop,15,Proposed For Withdrawal,Current,12011,96976.0,18.9482,HRSA detailed CSV
+6124471037,LI - Cutler Bay/Homestead,Dental,HPSA Population,Hpsa Pop,17,Proposed For Withdrawal,Current,12086,131963.0,27.282,HRSA detailed CSV
+6124325786,LI-Homestead,Dental,HPSA Population,Hpsa Pop,21,Withdrawn,Historical,12086,101250.0,22.53,HRSA detailed CSV
+6123159699,LI - Hollywood/Dania Beach,Dental,HPSA Population,Hpsa Pop,15,Proposed For Withdrawal,Current,12011,66719.0,16.06,HRSA detailed CSV
+6122987963,LI - Pompano Beach,Dental,HPSA Population,Hpsa Pop,17,Proposed For Withdrawal,Current,12011,43383.0,10.31,HRSA detailed CSV
+6122968282,LI-Davie,Dental,HPSA Population,Hpsa Pop,17,Withdrawn,Historical,12011,90574.0,21.94,HRSA detailed CSV
+6122825241,LI-North Beach,Dental,HPSA Population,Hpsa Pop,15,Proposed For Withdrawal,Current,12086,13675.0,3.1,HRSA detailed CSV
+6121340763,LI - Eastern Pembroke Pines,Dental,HPSA Population,Hpsa Pop,15,Proposed For Withdrawal,Current,12011,17232.0,4.1,HRSA detailed CSV
+6129074108,LI-West Palm Beach,Dental,HPSA Population,Hpsa Pop,16,Withdrawn,Historical,12099,181759.0,38.12,HRSA detailed CSV
+6128940493,LI-Biscayne Park,Dental,HPSA Population,Hpsa Pop,19,Withdrawn,Historical,12086,29118.0,5.9,HRSA detailed CSV
+6128437003,LI - West Palm/Riveria Beaches,Dental,HPSA Population,Hpsa Pop,17,Proposed For Withdrawal,Current,12099,98006.0,18.9,HRSA detailed CSV
+6128377890,LI-Liberty City,Dental,HPSA Population,Hpsa Pop,21,Proposed For Withdrawal,Current,12086,46471.0,10.508,HRSA detailed CSV
+6126824749,LI-West Perrine,Dental,HPSA Population,Hpsa Pop,17,Withdrawn,Historical,12086,41968.0,9.06,HRSA detailed CSV
+6125678901,LI - North Miami,Dental,HPSA Population,Hpsa Pop,17,Withdrawn,Historical,12086,13223.0,3.28,HRSA detailed CSV
+6125485193,LI - Coral Springs/Margate,Dental,HPSA Population,Hpsa Pop,15,Proposed For Withdrawal,Current,12011,72753.0,14.17,HRSA detailed CSV
+6125470794,LI - Ft. Lauderdale,Dental,HPSA Population,Hpsa Pop,19,Withdrawn,Historical,12011,142249.0,32.04,HRSA detailed CSV
+6125353874,LI-South Beach,Dental,HPSA Population,Hpsa Pop,15,Proposed For Withdrawal,Current,12086,14378.0,3.37,HRSA detailed CSV
+6123414409,LI-Golden Glades,Dental,HPSA Population,Hpsa Pop,19,Proposed For Withdrawal,Current,12086,61424.0,12.45,HRSA detailed CSV
+6121577080,LI-Wynwood Park,Dental,HPSA Population,Hpsa Pop,20,Designated,Current,12086,11122.0,2.78,HRSA detailed CSV
+6121760684,ICE Health Service Corps Krome Service Processing Center,Dental,Correctional Facility,PRSN,12,Designated,Current,12086,9010.0,6.01,HRSA facility DBF
+6129381905,South Florida Reception Center,Dental,Correctional Facility,PRSN,3,Designated,Current,12086,2704.0,0.1,HRSA facility DBF
+6129991212,CENTER FOR FAMILY &amp; CHILD ENRICHMENT INC,Dental,Federally Qualified Health Center,FQHC,25,Designated,Current,12086,192530.0,,HRSA facility DBF
+612999123B,JESSIE TRICE COMMUNITY HEALTH SYSTEM INC,Dental,Federally Qualified Health Center,FQHC,25,Designated,Current,12086,245594.0,,HRSA facility DBF
+612999123C,"FLORIDA COMMUNITY HEALTH CENTERS, INC.",Dental,Federally Qualified Health Center,FQHC,26,Designated,Current,12099,122314.0,,HRSA facility DBF
+612999123L,"BROWARD COMMUNITY AND FAMILY HEALTH CENTERS, INC.",Dental,Federally Qualified Health Center,FQHC,25,Designated,Current,12011,313688.0,,HRSA facility DBF
+612999124B,MIAMI BEACH COMMUNITY HEALTH CENTER INC,Dental,Federally Qualified Health Center,FQHC,25,Designated,Current,12086,257780.0,,HRSA facility DBF
+612999124S,CITRUS HEALTH NETWORK INC,Dental,Federally Qualified Health Center,FQHC,25,Designated,Current,12086,369356.0,,HRSA facility DBF
+61299912PH,"GENESIS COMMUNITY HEALTH, INC.",Dental,Federally Qualified Health Center,FQHC,25,Designated,Current,12099,185131.0,,HRSA facility DBF
+6124588257,FCI - Miami,Dental,Correctional Facility,PRSN,12,Designated,Current,12086,1599.0,1.07,HRSA facility DBF
+6125076253,CF-Dade Correctional Institution,Dental,Correctional Facility,PRSN,3,Designated,Current,12086,3107.0,0.67,HRSA facility DBF
+612999121Z,BORINQUEN HEALTH CARE CENTER INC,Dental,Federally Qualified Health Center,FQHC,25,Designated,Current,12086,352134.0,,HRSA facility DBF
+612999128S,CARE RESOURCE COMMUNITY HEALTH CENTERS INC,Dental,Federally Qualified Health Center,FQHC,25,Designated,Current,12086,723472.0,,HRSA facility DBF
+61299912OX,FOUNDCARE,Dental,Federally Qualified Health Center,FQHC,25,Designated,Current,12099,194120.0,,HRSA facility DBF
+61299912PQ,Miccosukee Health Department,Dental,"Indian Health Service, Tribal Health, and Urban Indian Health Organizations",ITU,20,Designated,Current,12086,8504.0,,HRSA facility DBF
+61299912OZ,HOLLYWOOD HEALTH CENTER,Dental,"Indian Health Service, Tribal Health, and Urban Indian Health Organizations",ITU,19,Designated,Current,12011,20976.0,,HRSA facility DBF
+6129716703,FDC - Miami,Dental,Correctional Facility,PRSN,12,Designated,Current,12086,2974.0,1.98,HRSA facility DBF
+612999120I,HEALTH CARE DISTRICT OF PALM BEACH COUNTY,Dental,Federally Qualified Health Center,FQHC,25,Designated,Current,12099,269778.0,,HRSA facility DBF
+612999120U,"EMPOWER ""U"", INC.",Dental,Federally Qualified Health Center,FQHC,25,Designated,Current,12086,182529.0,,HRSA facility DBF
+612999123A,"COMMUNITY HEALTH OF SOUTH FLORIDA, INC.",Dental,Federally Qualified Health Center,FQHC,25,Designated,Current,12086,197364.0,,HRSA facility DBF
+612999123H,NORTH BROWARD HOSPITAL DISTRICT,Dental,Federally Qualified Health Center,FQHC,25,Designated,Current,12011,137128.0,,HRSA facility DBF
+612999123Z,CAMILLUS HEALTH CONCERN INC,Dental,Federally Qualified Health Center,FQHC,25,Designated,Current,12086,165061.0,,HRSA facility DBF
+61299912PE,BANYAN COMMUNITY HEALTH CENTER INC,Dental,Federally Qualified Health Center,FQHC,25,Designated,Current,12086,391623.0,,HRSA facility DBF
+7124501796,LI - East Broward,Mental Health,HPSA Population,Hpsa Pop,15,Withdrawn,Historical,12011,637336.0,36.46,HRSA detailed CSV
+7123755864,Belle Glade/Pahokee,Mental Health,High Needs Geographic HPSA,Hpsa Geo HN,18,Withdrawn,Historical,12099,32280.0,2.15,HRSA detailed CSV
+7123014550,LI-Sweetwater,Mental Health,HPSA Population,Hpsa Pop,16,Withdrawn,Historical,12086,58095.0,3.65,HRSA detailed CSV
+7128762262,LI-BROWARD COUNTY,Mental Health,HPSA Population,Hpsa Pop,15,Withdrawn,Historical,12011,619035.0,34.76,HRSA detailed CSV
+7128672411,LI - Broward Behavioral Health MHCA - Circuit 17,Mental Health,HPSA Population,Hpsa Pop,16,Proposed For Withdrawal,Current,12011,625268.0,28.8651,HRSA detailed CSV
+7128646935,LI-Palm Beach,Mental Health,HPSA Population,Hpsa Pop,18,Withdrawn,Historical,12099,216652.0,12.04,HRSA detailed CSV
+7127699663,LI – Southeast Florida Behavioral Health Network – Circuit Area 15,Mental Health,HPSA Population,Hpsa Pop,16,Designated,Current,12099,403354.0,23.2656,HRSA detailed CSV
+7129991220,Model Cities,Mental Health,Geographic HPSA,Hpsa Geo,0,Withdrawn,Historical,12086,135973.0,4.3,HRSA detailed CSV
+7129991211,Belle Glade/Pahokee,Mental Health,Geographic HPSA,Hpsa Geo,0,Withdrawn,Historical,12099,0.0,,HRSA detailed CSV
+7126012643,LI - South Florida Behavioral Network - Circuit 11,Mental Health,HPSA Population,Hpsa Pop,15,Designated,Current,12086,947222.0,44.0351,HRSA detailed CSV
+7121970674,Florida Atlantic University,Mental Health,Federally Qualified Health Center,FQHC,16,Designated,Current,12099,454598.0,,HRSA detailed CSV
+7129991285,Low Income/Migrant Farmworker - Belle Glade/Pahoke,Mental Health,HPSA Population,Hpsa Pop,0,Withdrawn,Historical,12099,0.0,,HRSA detailed CSV
+712999122Y,Belle Glade/Pahokee,Mental Health,High Needs Geographic HPSA,Hpsa Geo HN,16,Withdrawn,Historical,12099,31514.0,0.78,HRSA detailed CSV
+7122006336,LI- MCTA Broward Behavioral Health MHCA-Circuit 17,Mental Health,HPSA Population,Hpsa Pop,16,Designated,Current,12011,575510.0,29.6762,HRSA detailed CSV
+7124341844,CF-Dade Correctional Institution,Mental Health,Correctional Facility,PRSN,6,Designated,Current,12086,3107.0,0.8,HRSA facility DBF
+7124942709,South Florida Reception Center,Mental Health,Correctional Facility,PRSN,6,Proposed For Withdrawal,Current,12086,2704.0,0.75,HRSA facility DBF
+7129795996,IHSC Krome Service Processing Center,Mental Health,Correctional Facility,PRSN,6,Designated,Current,12086,9010.0,4.0,HRSA facility DBF
+712999121R,MIAMI BEACH COMMUNITY HEALTH CENTER INC,Mental Health,Federally Qualified Health Center,FQHC,21,Designated,Current,12086,257780.0,,HRSA facility DBF
+712999126W,CARE RESOURCE COMMUNITY HEALTH CENTERS INC,Mental Health,Federally Qualified Health Center,FQHC,19,Designated,Current,12086,723472.0,,HRSA facility DBF
+7129991292,BORINQUEN HEALTH CARE CENTER INC,Mental Health,Federally Qualified Health Center,FQHC,22,Designated,Current,12086,352134.0,,HRSA facility DBF
+712999129A,FOUNDCARE,Mental Health,Federally Qualified Health Center,FQHC,22,Designated,Current,12099,194120.0,,HRSA facility DBF
+71299912AA,Miccosukee Health Department,Mental Health,"Indian Health Service, Tribal Health, and Urban Indian Health Organizations",ITU,17,Designated,Current,12086,8504.0,,HRSA facility DBF
+7125501540,FCI - Miami,Mental Health,Correctional Facility,PRSN,12,Designated,Current,12086,1599.0,0.8,HRSA facility DBF
+7126334914,CF-Homestead Correctional Institution,Mental Health,Correctional Facility,PRSN,3,Designated,Current,12086,1355.0,0.08,HRSA facility DBF
+712999122B,CITRUS HEALTH NETWORK INC,Mental Health,Federally Qualified Health Center,FQHC,23,Designated,Current,12086,369356.0,,HRSA facility DBF
+7129991294,JESSIE TRICE COMMUNITY HEALTH SYSTEM INC,Mental Health,Federally Qualified Health Center,FQHC,23,Designated,Current,12086,245594.0,,HRSA facility DBF
+7129991295,"FLORIDA COMMUNITY HEALTH CENTERS, INC.",Mental Health,Federally Qualified Health Center,FQHC,22,Designated,Current,12099,122314.0,,HRSA facility DBF
+71299912A0,"GENESIS COMMUNITY HEALTH, INC.",Mental Health,Federally Qualified Health Center,FQHC,21,Designated,Current,12099,185131.0,,HRSA facility DBF
+712999120D,CENTER FOR FAMILY &amp; CHILD ENRICHMENT INC,Mental Health,Federally Qualified Health Center,FQHC,22,Designated,Current,12086,192530.0,,HRSA facility DBF
+712999121C,"BROWARD COMMUNITY AND FAMILY HEALTH CENTERS, INC.",Mental Health,Federally Qualified Health Center,FQHC,19,Designated,Current,12011,313688.0,,HRSA facility DBF
+7129991293,"COMMUNITY HEALTH OF SOUTH FLORIDA, INC.",Mental Health,Federally Qualified Health Center,FQHC,22,Designated,Current,12086,197364.0,,HRSA facility DBF
+712999129D,HOLLYWOOD HEALTH CENTER,Mental Health,"Indian Health Service, Tribal Health, and Urban Indian Health Organizations",ITU,18,Designated,Current,12011,20976.0,,HRSA facility DBF
+7127674764,FDC - Miami,Mental Health,Correctional Facility,PRSN,12,Designated,Current,12086,2974.0,1.49,HRSA facility DBF
+7129991205,HEALTH CARE DISTRICT OF PALM BEACH COUNTY,Mental Health,Federally Qualified Health Center,FQHC,20,Designated,Current,12099,269778.0,,HRSA facility DBF
+712999120B,"EMPOWER ""U"", INC.",Mental Health,Federally Qualified Health Center,FQHC,21,Designated,Current,12086,182529.0,,HRSA facility DBF
+712999121P,CAMILLUS HEALTH CONCERN INC,Mental Health,Federally Qualified Health Center,FQHC,20,Designated,Current,12086,165061.0,,HRSA facility DBF
+7129991299,NORTH BROWARD HOSPITAL DISTRICT,Mental Health,Federally Qualified Health Center,FQHC,22,Designated,Current,12011,137128.0,,HRSA facility DBF
+712999129W,BANYAN COMMUNITY HEALTH CENTER INC,Mental Health,Federally Qualified Health Center,FQHC,20,Designated,Current,12086,391623.0,,HRSA facility DBF
