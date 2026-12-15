@@ -150,6 +150,8 @@ After the external user test, I expanded the AI to interpret detailed business i
 
 ## How to use it
 
+**Live application:** [Launch CareMarket](https://caremarket.onrender.com)
+
 **Product:** Run CareMarket locally using the instructions below. A public Render link will be added after deployment.
 
 **Demo video:** Link pending recording and submission.
