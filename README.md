@@ -140,9 +140,98 @@ expanded the dataset to include supplementary facility designations
 and introduced a designation status filter to distinguish current
 and historical records.
 
+
 ---
 
-## Data Sources and Preparation
+## How to use it
+
+**Product:** Run CareMarket locally using the instructions below. A public Render link will be added after deployment.
+
+**Demo video:** Link pending recording and submission.
+
+Enter a healthcare business idea or choose the filters manually. Review the suggested filters, select **Search market**, then inspect the matching designations, shortage scores and county economic indicators. Select **Generate AI market interpretation** for qualitative context and next research steps.
+
+To run locally from the repository root:
+
+```bash
+uv sync
+uv run python db/build.py
+MARIMO_DISPLAY_THEME=light uv run marimo run app.py
+```
+
+The database is generated from the cleaned CSV files in `db/data/`. The original downloaded raw files are excluded from Git. AI features require the course-approved OpenRouter API key configured privately as `OPENROUTER_API_KEY` in a local `.env` file or in the deployment environment. Manual search works without the key.
+
+## The person who tried it
+
+**Pending external user test.** My intended tester is a former colleague from the Florida SBDC at FIU who advises small business clients. I will document their actual role, the business idea they tested, what they did or asked, and what I changed in response to their feedback. This section will be completed after they have tried CareMarket.
+
+## How I know these numbers are right
+
+I chose the example of a pediatric dental clinic in Broward and checked the corresponding filters: Broward, Dental, All designation types, Current, and a minimum HPSA score of zero. The data cannot isolate pediatric care, so these are general dental shortage results, not pediatric-specific results.
+
+The independent calculation in [`verify_numbers.py`](verify_numbers.py) reads the cleaned CSV files with Python's `csv.DictReader`. It uses a loop to select the matching designations, looks up their county names, and calculates the count, score total, average, maximum and original status breakdown without SQL. The script then compares those results against the same read-only SQL query used by the notebook.
+
+| Metric | Independent Python calculation on the cleaned CSVs | Verified SQL result |
+|---|---:|---:|
+| Matching designations | 12 | 12 |
+| Counties with matches | 1 | 1 |
+| Average HPSA score | 17.8 | 17.8 |
+| Highest HPSA score | 25 | 25 |
+| Designated | 3 | 3 |
+| Proposed For Withdrawal | 9 | 9 |
+
+The Python calculation adds the twelve scores to get 214. Dividing 214 by 12 and rounding to one decimal place gives 17.8. This checks the numerical result independently of the SQL aggregation.
+
+To reproduce the comparison, run:
+
+```bash
+uv run python verify_numbers.py
+```
+
+**Local reproducibility check (December 14, 2026):** I ran the script against my local DuckDB database and received `PASS: Independent Python and SQL results match.` All four numerical benchmarks and the original status counts agreed. After redesigning the dashboard, I repeated the Broward dental search in the live notebook and confirmed the same four displayed values (12, 1, 17.8 and 25), with a sample size of 12 for both score metrics. The join check again reported 12 records before and after the join.
+
+## Your SQL join and your AI step
+
+### SQL join
+
+In the [notebook's search cell](app.py#L237-L243), the selected filters are passed to `search_market()`. The actual [parameterized SQL and join](market_queries.py#L13-L71) use `county_fips` to connect `healthcare_shortages` with `county_demographics`. I use `?` placeholders with a separate list of values so the user can change filters without directly writing SQL. The query checks that the number of matching records is the same before and after the join, then calculates the county count of designations, average score, and highest score. Because there is one economic profile per county, the relationship is one-to-many.
+
+### AI step
+
+The [AI filter extraction cell](app.py#L93-L108) calls [`extract_filters()`](ai_helpers.py#L53) to turn the user's business idea into suggested filters. The user can review or edit them before any search is run. Unsupported target populations are identified explicitly rather than treated as available data filters.
+
+Once the search is completed, the [verified facts cell](app.py#L460-L478) displays factual numbers and caveats. The [AI interpretation cell](app.py#L510-L545) calls [`interpret_market()`](ai_helpers.py#L229) to send the query summaries and status breakdown to the model through OpenRouter. I separate SQL-generated numbers from the model's qualitative interpretation so that the model cannot supply the displayed statistics. The model is instructed to interpret only the supplied results and suggest concrete next research steps. When there are no matching records, the notebook skips the interpretation request.
+
+## The verification question
+
+One AI output that I did not accept as-is was the original interpretation for a pediatric dental clinic in Broward. It gave a cautious discussion of dental shortages and county economic conditions, but it did not explicitly explain that the data could not isolate pediatric care, did not flag the designations proposed for withdrawal, and omitted the verified counts and scores.
+
+I compared the output with the database query, which returned twelve matches, an average score of 17.8, a maximum score of 25, and nine Proposed For Withdrawal designations. I changed the application to display numerical facts and required caveats in a fixed template using [`market_facts()`](ai_helpers.py#L158), include the status breakdown from SQL, and identify unsupported populations. I restricted the model to qualitative interpretation and next research steps, rather than asking it to calculate or invent numbers. The withdrawal advisory appears only if matching designations are under review; the population caveat appears only when an unsupported target population is identified.
+
+I tested the revised behavior with the live database and OpenRouter. The final recorded run passed all four automated scenarios:
+
+| Test | Main result | Verification |
+|---|---|---|
+| Pediatric dental clinic in Broward | 12 matches; average 17.8; highest 25 | Population caveat and advisory for 9 under-review designations appear |
+| Dental clinic in Miami-Dade | 32 matches; average 18.4; highest 25 | No population caveat; advisory for 14 under-review designations appears |
+| Palm Beach mental health, minimum score 26 | No matches | No AI interpretation request |
+| Palm Beach mental health, minimum score 0 | 6 matches; average 19.5; highest 22 | No under-review advisory |
+
+After the dashboard redesign, I generated a new live interpretation for the Broward pediatric dental example. It contained three qualitative sentences and two research steps, no numerical claims, a caution about proposed withdrawals, and a statement that county-level results do not establish pediatric demand. The fixed verified facts remained separate from the AI-generated interpretation. The wording about uncertain designation status refers to possible future withdrawal, not to a designation already being withdrawn.
+
+The [verification log](AI-verification.md) records the original interpretation, changes, unsuccessful tests, and the final successful run. The [verification script](verify_ai.py) reproduces the test scenarios. Automated checks do not establish business viability or substitute for a review of qualitative AI claims. The data and database were not changed during this AI correction.
+
+## Going further
+
+I went beyond the minimum project requirements by investigating why the original cleaning process retained only thirteen records. I expanded the data to include supplementary facility designations, reconciled overlapping records, retained historical designations with clear status labels, and preserved uncertain provider shortage values as missing rather than treating them as zero. This increased the cleaned dataset to 220 records, including 149 current and 71 historical designations.
+
+I also added a two-step AI workflow with editable suggested filters, conditional population and status caveats, and a no-results pathway. By separating verified SQL facts from model interpretation, CareMarket can help a business consultant identify useful research questions without claiming that a shortage proves business viability.
+
+---
+
+## Supporting technical documentation
+
+### Data Sources and Preparation
 
 | Dataset | Source | Download Date |
 |---|---|---|
@@ -158,7 +247,9 @@ five-year estimates.
 All data used in CareMarket comes from real, publicly available
 government datasets.
 
-### Data Processing Workflow
+#### Data Processing Workflow
+
+The [Python data loader](db/load_data.py) prepares the cleaned CSV files from the original datasets, and the [database build script](db/build.py) creates and verifies the relational DuckDB database from those cleaned files.
 
 ```mermaid
 flowchart LR
@@ -181,7 +272,7 @@ flowchart LR
 
 ---
 
-## Database Structure
+### Database Structure
 
 CareMarket uses DuckDB as its relational database.
 
@@ -214,7 +305,7 @@ erDiagram
     }
 ```
 
-### Database Relationships
+#### Database Relationships
 
 The `county_fips` field is the primary key in
 `county_demographics` and a foreign key in
@@ -228,9 +319,9 @@ healthcare type and county.
 
 ---
 
-## Data Dictionary
+### Data Dictionary
 
-### Table 1: Healthcare Shortages
+#### Table 1: Healthcare Shortages
 
 | Field | Data Type | Description | Source |
 |---|---|---|---|
@@ -247,7 +338,7 @@ healthcare type and county.
 | provider_shortage_fte | DOUBLE | Additional full-time-equivalent practitioners needed | HRSA |
 | source | VARCHAR | Dataset from which the record originated | Derived |
 
-### Table 2: County Demographics
+#### Table 2: County Demographics
 
 | Field | Data Type | Description | Source |
 |---|---|---|---|
@@ -260,9 +351,9 @@ healthcare type and county.
 
 ---
 
-## Data Quality Investigation
+### Data Quality Investigation
 
-### Identifying the Problem
+#### Identifying the Problem
 
 The original data-cleaning process retained only 13 healthcare
 shortage designations because it excluded designations proposed
@@ -272,7 +363,7 @@ The unexpectedly small number of records prompted further
 investigation into the status filtering, duplicate removal,
 and availability of facility-level designations.
 
-### Improving the Dataset
+#### Improving the Dataset
 
 I reviewed the original HRSA datasets and obtained supplementary
 facility datasets for Primary Care, Dental, and Mental Health.
@@ -288,7 +379,7 @@ The revised data-cleaning process:
 - Preserves missing values instead of inventing replacements.
 - Converts numeric indicators into appropriate data types.
 
-### Data Reconciliation
+#### Data Reconciliation
 
 | Healthcare Type | Original Designations | Additional Facilities | Final Records |
 |---|---:|---:|---:|
@@ -309,7 +400,7 @@ designations and were not counted twice.
 Consequently, 70 additional facility records were added,
 resulting in a final dataset of 220 designation records.
 
-### Handling Missing Values
+#### Handling Missing Values
 
 During the investigation, three overlapping facility records
 reported zero provider shortage in the DBF files while the
@@ -325,7 +416,7 @@ contains 75 missing or uncertain provider shortage values.
 No healthcare designation was deleted because of these
 missing values.
 
-### Status Classification
+#### Status Classification
 
 | Original HRSA Status | CareMarket Classification | Records |
 |---|---|---:|
@@ -345,7 +436,7 @@ Historical records remain available for additional research.
 
 ---
 
-## South Florida Economic Profile
+### South Florida Economic Profile
 
 The cleaned Census data provides the following county-level
 economic indicators.
@@ -364,7 +455,7 @@ healthcare market opportunities across the three counties.
 
 ---
 
-## Database Verification
+### Database Verification
 
 The database was built using `db/build.py` and successfully
 passed all verification checks.
@@ -379,7 +470,7 @@ passed all verification checks.
 | Historical designation records | 71 |
 | Database verification checks | Passed |
 
-### Verifying the SQL Join
+#### Verifying the SQL Join
 
 ```sql
 SELECT COUNT(*)
@@ -399,7 +490,7 @@ records are lost or multiplied by the join.
 
 ---
 
-## Business Intelligence Use Cases
+### Business Intelligence Use Cases
 
 CareMarket is designed to support the following business
 research activities:
@@ -418,7 +509,7 @@ business consultants and healthcare entrepreneurs.
 
 ---
 
-## Technology Stack
+### Technology Stack
 
 | Technology | Purpose |
 |---|---|
@@ -434,7 +525,7 @@ business consultants and healthcare entrepreneurs.
 
 ---
 
-## Analytical Limitations
+### Analytical Limitations
 
 CareMarket is a preliminary market research tool and should
 not be interpreted as a comprehensive business feasibility

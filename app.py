@@ -1,259 +1,303 @@
 import marimo
 
-__generated_with = "0.25.1"
-app = marimo.App(width="full")
+app = marimo.App(
+    width="full",
+    app_title="CareMarket",
+    css_file="caremarket.css",
+)
 
 
 @app.cell
 def _():
     import marimo as mo
-    import duckdb
     import altair as alt
+    from ai_helpers import extract_filters, interpret_market, market_facts
+    from market_queries import search_market
+    # A visual container; it does not change data or run queries.
+    def panel(content, extra_class=""):
+        return mo.Html(
+            f'<section class="cm-panel {extra_class}">{content}</section>'
+        )
 
-    return alt, duckdb, mo
-
-
-@app.cell
-def _(duckdb):
-    def search_market(county, care, designation, status, minimum):
-
-        county_codes = {
-            "All counties": "All",
-            "Miami-Dade": "12086",
-            "Broward": "12011",
-            "Palm Beach": "12099",
-        }
-
-        code = county_codes[county]
-
-        filters = """
-            WHERE (h.county_fips = ? OR ? = 'All')
-              AND h.healthcare_type = ?
-              AND (h.status_group = ? OR ? = 'All')
-              AND (
-                  CASE
-                      WHEN h.designation_type IN (
-                          'Geographic HPSA',
-                          'High Needs Geographic HPSA'
-                      ) THEN 'Geographic area'
-                      WHEN h.designation_type = 'HPSA Population'
-                          THEN 'Population group'
-                      ELSE 'Facility'
-                  END = ? OR ? = 'All types'
-              )
-              AND h.hpsa_score >= ?
-        """
-
-        params = [
-            code, code, care, status, status,
-            designation, designation, minimum,
-        ]
-
-        joined = """
-            FROM healthcare_shortages AS h
-            JOIN county_demographics AS c
-              ON h.county_fips = c.county_fips
-        """ + filters
-
-        with duckdb.connect(
-            "db/database.duckdb", read_only=True
-        ) as con:
-
-            before = con.execute(
-                "SELECT COUNT(*) FROM healthcare_shortages AS h"
-                + filters,
-                params,
-            ).fetchone()[0]
-
-            after = con.execute(
-                "SELECT COUNT(*) " + joined,
-                params,
-            ).fetchone()[0]
-
-            if before != after:
-                raise ValueError("County join verification failed.")
-
-            summary = con.execute("""
-                SELECT c.county_name,
-                       COUNT(*),
-                       ROUND(AVG(h.hpsa_score), 1),
-                       MAX(h.hpsa_score)
-            """ + joined + """
-                GROUP BY c.county_name
-                ORDER BY AVG(h.hpsa_score) DESC
-            """, params).fetchall()
-
-            matches = con.execute("""
-                SELECT c.county_name,
-                       h.designation_name,
-                       h.designation_type,
-                       h.hpsa_score,
-                       h.status,
-                       h.designation_population,
-                       h.provider_shortage_fte,
-                       h.hpsa_id
-            """ + joined + """
-                ORDER BY h.hpsa_score DESC, h.hpsa_id
-                LIMIT 100
-            """, params).fetchall()
-
-            economic = con.execute("""
-                SELECT county_name,
-                       median_household_income,
-                       unemployment_rate,
-                       poverty_rate,
-                       uninsured_rate
-                FROM county_demographics
-                WHERE county_fips = ? OR ? = 'All'
-                ORDER BY county_name
-            """, [code, code]).fetchall()
-
-        print(f"Join check: {before} before, {after} after.")
-
-        return after, summary, matches, economic
-
-    return (search_market,)
+    return alt, extract_filters, interpret_market, market_facts, mo, panel, search_market
 
 
 @app.cell
 def _(mo):
     mo.Html("""
-        <div style="background:#103B46;color:white;padding:34px;
-                    border-radius:18px;border-bottom:5px solid #3BC4AD;">
-
-            <div style="font-size:38px;font-weight:750;">
-                CareMarket
+        <header class="cm-header">
+            <div class="cm-brand">
+                <span class="cm-logo" aria-hidden="true"></span>
+                <div>
+                    <div class="cm-wordmark">CareMarket</div>
+                    <div class="cm-brand-subtitle">Healthcare market intelligence</div>
+                </div>
             </div>
-
-            <div style="font-size:19px;margin-top:8px;">
-                Healthcare market intelligence for South Florida
+            <div class="cm-region">
+                <span class="cm-region-dot" aria-hidden="true"></span>
+                South Florida
+                <small>Miami-Dade · Broward · Palm Beach</small>
             </div>
-
-            <div style="font-size:14px;color:#C5EDE6;margin-top:12px;">
-                Miami-Dade · Broward · Palm Beach
-            </div>
-
+        </header>
+        <div class="cm-intro">
+            <h1>Explore healthcare opportunities</h1>
+            <p>Research healthcare shortage designations and local economic conditions
+               across South Florida before choosing a market.</p>
         </div>
     """)
     return
 
 
 @app.cell
-def _(mo):
+def _(mo, panel):
 
-    county = mo.ui.dropdown(
-        options=[
-            "All counties",
-            "Miami-Dade",
-            "Broward",
-            "Palm Beach"
-        ],
-        value="All counties",
-        label="County",
+    idea_form = mo.ui.text_area(
+        placeholder="I want to open a pediatric dental clinic in Broward.",
+        rows=2,
+        max_length=500,
         full_width=True,
+        label="Describe your healthcare business idea",
+    ).form(
+        submit_button_label="Suggest search filters",
+        bordered=False,
     )
 
-    care = mo.ui.dropdown(
-        options=[
-            "Primary Care",
-            "Dental",
-            "Mental Health"
-        ],
-        value="Dental",
-        label="Healthcare type",
-        full_width=True,
+    panel(
+        mo.vstack([
+            mo.Html('<h2>AI-powered market search</h2>'),
+            mo.md(
+                "Describe your business idea to get suggested filters, "
+                "or explore using the manual filters below."
+            ),
+            idea_form,
+        ], gap=0.55),
+        "cm-form cm-idea",
     )
 
-    designation = mo.ui.dropdown(
-        options=[
-            "All types",
-            "Geographic area",
-            "Population group",
-            "Facility"
-        ],
-        value="All types",
-        label="Designation type",
-        full_width=True,
-    )
-
-    status = mo.ui.dropdown(
-        options=["Current", "Historical", "All"],
-        value="Current",
-        label="Status",
-        full_width=True,
-    )
-
-    minimum = mo.ui.slider(
-        start=0,
-        stop=26,
-        step=1,
-        value=0,
-        label="Minimum shortage score",
-        show_value=True,
-    )
-
-    mo.vstack([
-        mo.md("## Explore healthcare opportunities"),
-        mo.hstack(
-            [county, care, designation, status],
-            align="start"
-        ),
-        minimum,
-    ])
-    return care, county, designation, minimum, status
+    return (idea_form,)
 
 
 @app.cell
-def _(care, county, designation, minimum, search_market, status):
+def _(extract_filters, idea_form, mo):
 
-    matched_count, summary_rows, match_rows, economic_rows = search_market(
-        county.value,
-        care.value,
-        designation.value,
-        status.value,
-        minimum.value,
+    ai_defaults = {
+        "county": "All counties",
+        "healthcare_type": "Dental",
+        "designation_type": "All types",
+        "minimum_score": 0,
+        "unsupported_populations": [],
+    }
+
+    ai_feedback = "Select your preferred filters below."
+
+    if idea_form.value is not None:
+
+        try:
+
+            ai_defaults = extract_filters(idea_form.value)
+
+            ai_feedback = (
+                "AI suggestions received. Review or edit the filters "
+                "before selecting Search market."
+            )
+
+            if ai_defaults["healthcare_type"] is None:
+
+                ai_defaults["healthcare_type"] = "Choose healthcare type"
+
+                ai_feedback = (
+                    "AI could not identify a specific healthcare type. "
+                    "Please select one manually."
+                )
+
+        except (RuntimeError, ValueError) as error:
+
+            ai_feedback = (
+                f"{error} You can continue using the manual filters."
+            )
+
+    feedback_views = [mo.md(ai_feedback)]
+
+    if ai_defaults["unsupported_populations"]:
+        _populations = ", ".join(ai_defaults["unsupported_populations"])
+        feedback_views.append(mo.md(
+            f"**Population limitation:** {_populations}. "
+            "This population cannot be used as a search filter."
+        ))
+
+    mo.Html(
+        f'<div class="cm-feedback" role="status">{mo.vstack(feedback_views, gap=0.25)}</div>'
     )
-    return economic_rows, match_rows, matched_count, summary_rows
+
+    return (ai_defaults,)
 
 
 @app.cell
-def _(matched_count, mo, summary_rows):
+def _(ai_defaults, mo, panel):
 
-    def metric(label, value):
-
-        return mo.Html(f"""
-            <div style="padding:20px;border:1px solid #B6DAD5;
-                        border-left:5px solid #168B87;border-radius:12px;">
-
-                <div style="font-size:14px;opacity:.8;">
-                    {label}
-                </div>
-
-                <div style="font-size:32px;font-weight:700;">
-                    {value}
-                </div>
-
+    search_form = mo.Html("""
+        <div class="cm-filter-grid">
+            <div>{county}</div>
+            <div>{healthcare_type}</div>
+            <div>{designation_type}</div>
+            <div>{status}</div>
+            <div class="cm-score-filter">
+                {minimum_score}
             </div>
-        """)
+        </div>
+    """).batch(
+
+        county=mo.ui.dropdown(
+            options=[
+                "All counties", "Miami-Dade",
+                "Broward", "Palm Beach"
+            ],
+            value=ai_defaults["county"],
+            label="County",
+            full_width=True,
+        ),
+
+        healthcare_type=mo.ui.dropdown(
+            options=[
+                "Choose healthcare type",
+                "Primary Care",
+                "Dental",
+                "Mental Health"
+            ],
+            value=ai_defaults["healthcare_type"],
+            label="Healthcare type",
+            full_width=True,
+        ),
+
+        designation_type=mo.ui.dropdown(
+            options=[
+                "All types",
+                "Geographic area",
+                "Population group",
+                "Facility"
+            ],
+            value=ai_defaults["designation_type"],
+            label="Designation type",
+            full_width=True,
+        ),
+
+        status=mo.ui.dropdown(
+            options=["Current", "Historical", "All"],
+            value="Current",
+            label="Status",
+            full_width=True,
+        ),
+
+        minimum_score=mo.ui.slider(
+            start=0,
+            stop=26,
+            step=1,
+            value=ai_defaults["minimum_score"],
+            label="Minimum shortage score",
+            show_value=True,
+            full_width=True,
+        ),
+
+    ).form(
+        submit_button_label="Search market",
+        bordered=False,
+    )
+
+    panel(
+        mo.vstack([
+            mo.Html('<h2>Review search filters</h2>'),
+            mo.md("Confirm or adjust the filters before running your search."),
+            search_form,
+        ], gap=0.55),
+        "cm-form cm-filter-panel",
+    )
+
+    return (search_form,)
+
+
+@app.cell
+def _(ai_defaults, mo, search_form, search_market):
+
+    mo.stop(
+        search_form.value is None,
+        mo.Html(
+            '<div class="cm-empty"><strong>Ready to explore?</strong>'
+            '<p>Review your filters and select <b>Search market</b> to see results.</p></div>'
+        )
+    )
+
+    selected_filters = dict(search_form.value)
+    selected_filters["unsupported_populations"] = ai_defaults["unsupported_populations"]
+
+    mo.stop(
+        selected_filters["healthcare_type"] == "Choose healthcare type",
+        mo.md("Please select a healthcare type.")
+    )
+
+    matched_count, summary_rows, match_rows, economic_rows, status_rows = search_market(
+        selected_filters["county"],
+        selected_filters["healthcare_type"],
+        selected_filters["designation_type"],
+        selected_filters["status"],
+        selected_filters["minimum_score"],
+    )
+
+    return (
+        economic_rows,
+        match_rows,
+        matched_count,
+        selected_filters,
+        status_rows,
+        summary_rows,
+    )
+
+
+@app.cell
+def _(matched_count, mo, selected_filters, summary_rows):
+    # All metric values come directly from the existing SQL results.
+    def metric(label, value, detail="", highlight=False):
+        accent = " cm-metric-highlight" if highlight else ""
+        return f"""
+            <div class="cm-metric{accent}">
+                <div class="cm-kpi-label">{label}</div>
+                <div class="cm-kpi-value">{value}</div>
+                <div class="cm-kpi-detail">{detail}</div>
+            </div>
+        """
 
     highest = "—"
-
     for summary_row in summary_rows:
         if highest == "—" or summary_row[3] > highest:
             highest = summary_row[3]
 
-    mo.hstack([
-        metric("Matching designations", matched_count),
-        metric("Counties with matches", len(summary_rows)),
-        metric(f"Highest score · n = {matched_count}", highest),
-    ], widths="equal")
-    return
+    cards = [
+        metric("Matching designations", matched_count, "HPSA designation records", True),
+        metric("Counties with matches", len(summary_rows), "Within South Florida"),
+    ]
 
+    # A single county's average is available directly from SQL.
+    # For multiple counties, show the individual averages in the chart instead.
+    if len(summary_rows) == 1:
+        cards.append(metric(
+            "Average HPSA score", f"{summary_rows[0][2]:.1f}",
+            f"n = {summary_rows[0][1]} designations"
+        ))
+    elif not summary_rows:
+        cards.append(metric("Average HPSA score", "—", "n = 0 designations"))
 
-@app.cell
-def _(care, mo):
-    mo.md(f"""
-    ## {care.value} shortage scores by county
+    cards.append(metric(
+        "Highest HPSA score", highest, f"n = {matched_count} designations"
+    ))
+
+    mo.Html(f"""
+        <div class="cm-results-heading">
+            <h2>Market overview</h2>
+            <div class="cm-result-context">
+                {selected_filters['county']} · {selected_filters['healthcare_type']}
+                · {selected_filters['status']} status
+            </div>
+        </div>
+        <div class="cm-kpi-grid">{''.join(cards)}</div>
     """)
     return
 
@@ -263,14 +307,14 @@ def _(alt, mo, summary_rows):
 
     chart_data = []
 
-    for _name, _count, _average, _highest in summary_rows:
+    for _county, _count, _average, _highest in summary_rows:
 
         chart_data.append({
-            "County": _name,
+            "County": _county,
             "Average score": _average,
             "Highest score": _highest,
             "Designations": _count,
-            "Sample size": f"n = {_count}",
+            "Score label": f"{_average:.1f} · n = {_count}",
         })
 
     if chart_data:
@@ -278,15 +322,11 @@ def _(alt, mo, summary_rows):
         base = alt.Chart(
             alt.Data(values=chart_data)
         ).encode(
-            y=alt.Y(
-                "County:N",
-                title=None,
-                sort="-x"
-            ),
+            y=alt.Y("County:N", title=None, sort="-x"),
             x=alt.X(
                 "Average score:Q",
                 title="Average HPSA score",
-                scale=alt.Scale(domain=[0, 30])
+                scale=alt.Scale(domain=[0, 32])
             ),
             tooltip=[
                 "County:N",
@@ -298,32 +338,50 @@ def _(alt, mo, summary_rows):
 
         bars = base.mark_bar(
             color="#168B87",
-            cornerRadiusEnd=5
+            cornerRadiusEnd=5,
+            size=26,
         )
 
         labels = base.mark_text(
             align="left",
-            dx=7
+            dx=8,
+            fontSize=12,
+            font="Arial",
+            color="#103B45",
         ).encode(
-            text="Sample size:N"
+            text="Score label:N"
         )
 
-        chart = (bars + labels).properties(height=220)
+        chart = (bars + labels).properties(
+            width="container",
+            height=max(76, len(chart_data) * 54),
+        ).configure_view(
+            stroke=None,
+        ).configure_axis(
+            labelFont="Arial",
+            titleFont="Arial",
+            labelColor="#526774",
+            titleColor="#334F5C",
+            domain=False,
+            ticks=False,
+            gridColor="#E4EBEE",
+            labelPadding=8,
+            titlePadding=12,
+        )
 
         chart_view = mo.ui.altair_chart(
             chart,
             chart_selection=False,
-            legend_selection=False
+            legend_selection=False,
         )
 
     else:
 
         chart_view = mo.md(
-            "No records match. Try loosening a filter."
+            "No records match. Try loosening one or more filters."
         )
 
-    chart_view
-    return
+    return (chart_view,)
 
 
 @app.cell
@@ -331,63 +389,180 @@ def _(mo, summary_rows):
 
     summary_table = []
 
-    for _name, _count, _average, _highest in summary_rows:
+    for _county, _count, _average, _highest in summary_rows:
 
         summary_table.append({
-            "County": _name,
+            "County": _county,
             "Matching designations": _count,
             "Average HPSA score": _average,
             "Highest HPSA score": _highest,
         })
 
     if summary_table:
-        mo.vstack([
+
+        summary_view = mo.vstack([
             mo.ui.table(summary_table, selection=None),
             mo.md(
                 "Sample sizes count designation records, not unique patients."
             ),
         ])
+
+    else:
+
+        summary_view = mo.md("")
+
+    return (summary_view,)
+
+
+@app.cell
+def _(chart_view, mo, panel, selected_filters, summary_view):
+    panel(mo.vstack([
+        mo.Html(
+            f"<h2>{selected_filters['healthcare_type']} shortage scores by county</h2>"
+            '<p class="cm-section-note">Average HPSA score with sample size for each county.</p>'
+        ),
+        chart_view,
+        summary_view,
+    ], gap=0.8), "cm-chart-panel")
     return
 
 
 @app.cell
-def _(economic_rows, mo):
+def _(economic_rows, mo, panel):
 
     economic_table = []
 
-    for _name, _income, _unemployment, _poverty, _uninsured in economic_rows:
+    for _county, _income, _unemployment, _poverty, _uninsured in economic_rows:
 
         economic_table.append({
-            "County": _name,
+            "County": _county,
             "Median household income": f"${_income:,}",
             "Unemployment": f"{_unemployment:.1f}%",
             "Poverty": f"{_poverty:.1f}%",
             "Uninsured": f"{_uninsured:.1f}%",
         })
 
-    mo.vstack([
-        mo.md("## County economic profile"),
+    panel(mo.vstack([
+        mo.Html(
+            '<h2>County economic profile</h2>'
+            '<p class="cm-section-note"><strong>County-wide data</strong> · Census ACS 2020 to 2024</p>'
+        ),
         mo.ui.table(economic_table, selection=None),
-        mo.md("County-wide estimates · Census ACS 2020 to 2024"),
-    ])
+        mo.md(
+            "These indicators are not specific to pediatric or other target populations. "
+            "Indicator denominators vary."
+        ),
+    ], gap=0.65), "cm-table-panel")
+
     return
 
 
 @app.cell
-def _(match_rows, matched_count, mo):
+def _(market_facts, mo, panel, selected_filters, status_rows, summary_rows):
+
+    facts = market_facts(selected_filters, summary_rows, status_rows)
+
+    fact_views = [
+        mo.Html('<h2>AI market interpretation</h2><p class="cm-section-note">Verified database facts</p>'),
+        mo.md(facts["summary"]),
+        mo.md(facts["status_breakdown"]),
+        mo.md(facts["county_note"]),
+    ]
+
+    if facts["population_caveat"]:
+        fact_views.append(mo.callout(mo.md(facts["population_caveat"]), kind="warn"))
+
+    if facts["advisory"]:
+        fact_views.append(mo.callout(mo.md(facts["advisory"]), kind="warn"))
+
+    panel(mo.vstack(fact_views, gap=0.55), "cm-insights")
+
+    return
+
+
+@app.cell
+def _(matched_count, mo, panel, selected_filters):
+
+    insight_button = mo.ui.run_button(
+        label="Generate AI market interpretation",
+        kind="success",
+        disabled=matched_count == 0,
+    )
+
+    if matched_count == 0:
+        insight_controls = mo.md(
+            "No matches. Adjust your search filters to try again. No AI interpretation was requested."
+        )
+    else:
+        insight_controls = mo.vstack([
+            mo.md(
+                f"Generate a qualitative interpretation of the verified "
+                f"{selected_filters['healthcare_type']} search results."
+            ),
+            insight_button,
+        ])
+
+    panel(insight_controls, "cm-insight-action")
+
+    return (insight_button,)
+
+
+@app.cell
+def _(
+    economic_rows,
+    insight_button,
+    interpret_market,
+    matched_count,
+    mo,
+    panel,
+    selected_filters,
+    status_rows,
+    summary_rows,
+):
+
+    mo.stop(matched_count == 0)
+    mo.stop(not insight_button.value)
+
+    try:
+
+        interpretation = interpret_market(
+            selected_filters,
+            summary_rows,
+            economic_rows,
+            status_rows,
+        )
+        interpretation_view = mo.md(interpretation)
+
+    except (RuntimeError, ValueError) as error:
+
+        interpretation_view = mo.md(
+            f"{error} Your verified database results remain available."
+        )
+
+    panel(mo.vstack([
+        mo.Html('<h3>AI-generated interpretation</h3>'),
+        interpretation_view,
+    ], gap=0.55), "cm-ai-output")
+
+    return
+
+
+@app.cell
+def _(match_rows, matched_count, mo, panel):
 
     results = []
 
     for (
-        _name, _title, _kind, _score,
+        _county, _title, _kind, _score,
         _state, _population, _shortage, _hpsa_id
     ) in match_rows:
 
         if _state == "Proposed For Withdrawal":
+
             _state = "Proposed For Withdrawal — under review"
 
         results.append({
-            "County": _name,
+            "County": _county,
             "Designation": _title,
             "Designation type": _kind,
             "Score": _score,
@@ -402,7 +577,7 @@ def _(match_rows, matched_count, mo):
         result_view = mo.ui.table(
             results,
             page_size=10,
-            selection=None
+            selection=None,
         )
 
     else:
@@ -411,39 +586,39 @@ def _(match_rows, matched_count, mo):
             "No matching designations. Try loosening your filters."
         )
 
-    mo.vstack([
-        mo.md(
-            f"## Matching designations\n"
-            f"Showing {len(results)} of {matched_count} matches."
+    panel(mo.vstack([
+        mo.Html(
+            '<h2>Matching designations</h2>'
+            f'<p class="cm-section-note">Showing {len(results)} of {matched_count} matches.</p>'
         ),
         result_view,
         mo.md(
             "Blank provider shortage values indicate missing "
             "or uncertain information."
         ),
-        mo.md(
-            "Proposed-for-withdrawal designations are under review. "
-            "Some may be withdrawn by mid-2027, depending on "
-            "the applicable HRSA notice."
-        ),
-    ])
+    ], gap=0.65), "cm-table-panel")
+
     return
 
 
 @app.cell
 def _(mo):
-    mo.md("""
-    ---
-
+    source_note = mo.md("""
     **Sources:** [HRSA HPSA data](https://data.hrsa.gov/data/download?titleFilter=Shortage+Areas)
     (downloaded December 6 and 14, 2026) · Census ACS 2020 to 2024.
 
-    Economic indicators describe whole counties, while shortage
-    designations may cover smaller areas, populations or facilities.
+    Economic indicators describe whole counties and are not specific to
+    pediatric or other target populations. Shortage designations may cover
+    smaller areas, populations or facilities.
 
     Designation populations can overlap. CareMarket supports
-    preliminary market research rather than predicting
-    business success.
+    preliminary market research rather than predicting business success.
+    """)
+    mo.Html(f"""
+        <footer class="cm-footer">
+            <div class="cm-footer-title">CareMarket · Data sources and limitations</div>
+            {source_note}
+        </footer>
     """)
     return
 
