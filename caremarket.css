@@ -314,3 +314,27 @@ body, #root {
   .cm-metric { padding: 12px; }
   .cm-kpi-value { font-size: 27px; }
 }
+
+/* Example actions and concise field definitions. */
+.cm-example-label {
+  color: var(--cm-muted);
+  font-size: 13px;
+  font-weight: 650;
+  margin-top: 4px;
+}
+.cm-example-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+}
+.cm-example-grid > * { max-width: 100%; }
+.cm-example-grid button {
+  background: #ECF8F5;
+  color: var(--cm-teal-dark);
+  border: 1px solid #BCDCD9;
+  border-radius: 7px;
+  font-size: 12px;
+}
+.cm-example-grid button:hover { background: #DDF1EB; }

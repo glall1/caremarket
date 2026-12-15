@@ -1,5 +1,7 @@
 import marimo
 
+__generated_with = "0.25.1"
+
 app = marimo.App(
     width="full",
     app_title="CareMarket",
@@ -11,15 +13,25 @@ app = marimo.App(
 def _():
     import marimo as mo
     import altair as alt
-    from ai_helpers import extract_filters, interpret_market, market_facts
-    from market_queries import search_market
+    ai_unavailable = "AI suggestions are unavailable right now. You can still search using the filters below."
+    score_help = ("Shortage severity score. Primary Care and Mental Health range from 0 to 25, "
+                  "Dental from 0 to 26. Higher means a more severe shortage. "
+                  "Scores should not be compared across care types.")
+    current_help = "Designated or proposed for withdrawal. Both are still in effect."
+    review_help = ("Proposed for withdrawal. May be withdrawn when HRSA publishes its next list, "
+                   "due by July 1, 2027.")
+    from ai_helpers import (extract_filters, interpret_market, market_facts,
+                            UNSUPPORTED_SERVICE_MESSAGE)
+    from market_queries import market_details, search_market
     # A visual container; it does not change data or run queries.
     def panel(content, extra_class=""):
         return mo.Html(
             f'<section class="cm-panel {extra_class}">{content}</section>'
         )
 
-    return alt, extract_filters, interpret_market, market_facts, mo, panel, search_market
+    return (ai_unavailable, alt, current_help, extract_filters, interpret_market,
+            market_details, market_facts, mo, panel, review_help, score_help, search_market,
+            UNSUPPORTED_SERVICE_MESSAGE)
 
 
 @app.cell
@@ -49,9 +61,44 @@ def _(mo):
 
 
 @app.cell
-def _(mo, panel):
+def _(mo):
+    # Each example fills the editable form, without submitting an AI request.
+    get_example, set_example = mo.state("")
+
+    return get_example, set_example
+
+
+@app.cell
+def _(mo, set_example):
+    def fill_broward(_):
+        set_example("Pediatric dental clinic in Broward")
+
+    def fill_palm_beach(_):
+        set_example("Mental health practice in Palm Beach")
+
+    def fill_miami_dade(_):
+        set_example("Primary care clinic in Miami-Dade")
+
+    example_broward = mo.ui.button(
+        label="Pediatric dental clinic in Broward",
+        on_click=fill_broward,
+    )
+    example_palm_beach = mo.ui.button(
+        label="Mental health practice in Palm Beach",
+        on_click=fill_palm_beach,
+    )
+    example_miami_dade = mo.ui.button(
+        label="Primary care clinic in Miami-Dade",
+        on_click=fill_miami_dade,
+    )
+    return example_broward, example_miami_dade, example_palm_beach
+
+
+@app.cell
+def _(example_broward, example_miami_dade, example_palm_beach, get_example, mo, panel):
 
     idea_form = mo.ui.text_area(
+        value=get_example(),
         placeholder="I want to open a pediatric dental clinic in Broward.",
         rows=2,
         max_length=500,
@@ -69,6 +116,10 @@ def _(mo, panel):
                 "Describe your business idea to get suggested filters, "
                 "or explore using the manual filters below."
             ),
+            mo.Html('<div class="cm-example-label">Try an example</div>'),
+            mo.Html(
+                f'<div class="cm-example-grid">{example_broward}{example_palm_beach}{example_miami_dade}</div>'
+            ),
             idea_form,
         ], gap=0.55),
         "cm-form cm-idea",
@@ -78,7 +129,7 @@ def _(mo, panel):
 
 
 @app.cell
-def _(extract_filters, idea_form, mo):
+def _(ai_unavailable, extract_filters, idea_form, mo, UNSUPPORTED_SERVICE_MESSAGE):
 
     ai_defaults = {
         "county": "All counties",
@@ -86,11 +137,16 @@ def _(extract_filters, idea_form, mo):
         "designation_type": "All types",
         "minimum_score": 0,
         "unsupported_populations": [],
+        "unsupported_service": False,
+        "mapping_explanation": "",
     }
 
     ai_feedback = "Select your preferred filters below."
 
-    if idea_form.value is not None:
+    if idea_form.value is not None and not idea_form.value.strip():
+        ai_feedback = "Enter a healthcare business idea first, or use the filters below."
+
+    elif idea_form.value is not None:
 
         try:
 
@@ -101,7 +157,10 @@ def _(extract_filters, idea_form, mo):
                 "before selecting Search market."
             )
 
-            if ai_defaults["healthcare_type"] is None:
+            if ai_defaults["unsupported_service"]:
+                ai_defaults["healthcare_type"] = "Choose healthcare type"
+                ai_feedback = UNSUPPORTED_SERVICE_MESSAGE
+            elif ai_defaults["healthcare_type"] is None:
 
                 ai_defaults["healthcare_type"] = "Choose healthcare type"
 
@@ -110,15 +169,18 @@ def _(extract_filters, idea_form, mo):
                     "Please select one manually."
                 )
 
-        except (RuntimeError, ValueError) as error:
-
-            ai_feedback = (
-                f"{error} You can continue using the manual filters."
-            )
+        except Exception:
+            # The UI boundary must never expose provider errors or tracebacks.
+            ai_feedback = ai_unavailable
 
     feedback_views = [mo.md(ai_feedback)]
 
-    if ai_defaults["unsupported_populations"]:
+    if ai_defaults["mapping_explanation"] and not ai_defaults["unsupported_service"]:
+        feedback_views.append(mo.md(
+            "**Care type mapping:** " + ai_defaults["mapping_explanation"]
+        ))
+
+    if ai_defaults["unsupported_populations"] and not ai_defaults["unsupported_service"]:
         _populations = ", ".join(ai_defaults["unsupported_populations"])
         feedback_views.append(mo.md(
             f"**Population limitation:** {_populations}. "
@@ -133,7 +195,7 @@ def _(extract_filters, idea_form, mo):
 
 
 @app.cell
-def _(ai_defaults, mo, panel):
+def _(ai_defaults, current_help, mo, panel, score_help):
 
     search_form = mo.Html("""
         <div class="cm-filter-grid">
@@ -208,6 +270,10 @@ def _(ai_defaults, mo, panel):
             mo.Html('<h2>Review search filters</h2>'),
             mo.md("Confirm or adjust the filters before running your search."),
             search_form,
+            mo.Html(
+                f'<p class="cm-section-note"><strong>Current:</strong> {current_help}</p>'
+                f'<p class="cm-section-note"><strong>HPSA score:</strong> {score_help}</p>'
+            ),
         ], gap=0.55),
         "cm-form cm-filter-panel",
     )
@@ -216,7 +282,7 @@ def _(ai_defaults, mo, panel):
 
 
 @app.cell
-def _(ai_defaults, mo, search_form, search_market):
+def _(ai_defaults, market_details, mo, search_form, search_market):
 
     mo.stop(
         search_form.value is None,
@@ -227,7 +293,12 @@ def _(ai_defaults, mo, search_form, search_market):
     )
 
     selected_filters = dict(search_form.value)
-    selected_filters["unsupported_populations"] = ai_defaults["unsupported_populations"]
+    selected_filters["unsupported_populations"] = []
+    if (
+        not ai_defaults["unsupported_service"]
+        and selected_filters["healthcare_type"] == ai_defaults["healthcare_type"]
+    ):
+        selected_filters["unsupported_populations"] = ai_defaults["unsupported_populations"]
 
     mo.stop(
         selected_filters["healthcare_type"] == "Choose healthcare type",
@@ -242,8 +313,18 @@ def _(ai_defaults, mo, search_form, search_market):
         selected_filters["minimum_score"],
     )
 
+    fte_result, comparison_rows = market_details(
+        selected_filters["county"],
+        selected_filters["healthcare_type"],
+        selected_filters["designation_type"],
+        selected_filters["status"],
+        selected_filters["minimum_score"],
+    )
+
     return (
+        comparison_rows,
         economic_rows,
+        fte_result,
         match_rows,
         matched_count,
         selected_filters,
@@ -415,7 +496,7 @@ def _(mo, summary_rows):
 
 
 @app.cell
-def _(chart_view, mo, panel, selected_filters, summary_view):
+def _(chart_view, mo, panel, score_help, selected_filters, summary_view):
     panel(mo.vstack([
         mo.Html(
             f"<h2>{selected_filters['healthcare_type']} shortage scores by county</h2>"
@@ -423,6 +504,7 @@ def _(chart_view, mo, panel, selected_filters, summary_view):
         ),
         chart_view,
         summary_view,
+        mo.Html(f'<p class="cm-section-note"><strong>HPSA score:</strong> {score_help}</p>'),
     ], gap=0.8), "cm-chart-panel")
     return
 
@@ -458,14 +540,15 @@ def _(economic_rows, mo, panel):
 
 
 @app.cell
-def _(market_facts, mo, panel, selected_filters, status_rows, summary_rows):
+def _(comparison_rows, fte_result, market_facts, mo, panel, selected_filters, status_rows, summary_rows):
 
-    facts = market_facts(selected_filters, summary_rows, status_rows)
+    facts = market_facts(selected_filters, summary_rows, status_rows, fte_result, comparison_rows)
 
     fact_views = [
         mo.Html('<h2>AI market interpretation</h2><p class="cm-section-note">Verified database facts</p>'),
         mo.md(facts["summary"]),
         mo.md(facts["status_breakdown"]),
+        mo.md(facts["fte"]),
         mo.md(facts["county_note"]),
     ]
 
@@ -475,6 +558,11 @@ def _(market_facts, mo, panel, selected_filters, status_rows, summary_rows):
     if facts["advisory"]:
         fact_views.append(mo.callout(mo.md(facts["advisory"]), kind="warn"))
 
+    fact_views.extend([
+        mo.Html('<h3>Compare current healthcare opportunities</h3>'),
+        mo.md(facts["comparison_note"]),
+        mo.md(facts["comparison"]),
+    ])
     panel(mo.vstack(fact_views, gap=0.55), "cm-insights")
 
     return
@@ -509,7 +597,10 @@ def _(matched_count, mo, panel, selected_filters):
 
 @app.cell
 def _(
+    ai_unavailable,
+    comparison_rows,
     economic_rows,
+    fte_result,
     insight_button,
     interpret_market,
     matched_count,
@@ -530,14 +621,14 @@ def _(
             summary_rows,
             economic_rows,
             status_rows,
+            fte_result,
+            comparison_rows,
         )
         interpretation_view = mo.md(interpretation)
 
-    except (RuntimeError, ValueError) as error:
-
-        interpretation_view = mo.md(
-            f"{error} Your verified database results remain available."
-        )
+    except Exception:
+        # Preserve the verified SQL output even when the AI provider fails.
+        interpretation_view = mo.md(ai_unavailable)
 
     panel(mo.vstack([
         mo.Html('<h3>AI-generated interpretation</h3>'),
@@ -548,9 +639,10 @@ def _(
 
 
 @app.cell
-def _(match_rows, matched_count, mo, panel):
+def _(match_rows, matched_count, mo, panel, review_help):
 
     results = []
+    has_under_review = False
 
     for (
         _county, _title, _kind, _score,
@@ -560,6 +652,7 @@ def _(match_rows, matched_count, mo, panel):
         if _state == "Proposed For Withdrawal":
 
             _state = "Proposed For Withdrawal — under review"
+            has_under_review = True
 
         results.append({
             "County": _county,
@@ -586,17 +679,21 @@ def _(match_rows, matched_count, mo, panel):
             "No matching designations. Try loosening your filters."
         )
 
-    panel(mo.vstack([
+    result_views = [
         mo.Html(
             '<h2>Matching designations</h2>'
             f'<p class="cm-section-note">Showing {len(results)} of {matched_count} matches.</p>'
         ),
         result_view,
-        mo.md(
-            "Blank provider shortage values indicate missing "
-            "or uncertain information."
-        ),
-    ], gap=0.65), "cm-table-panel")
+    ]
+    if has_under_review:
+        result_views.append(mo.Html(
+            f'<p class="cm-section-note"><strong>Under review:</strong> {review_help}</p>'
+        ))
+    result_views.append(mo.md(
+        "Blank provider shortage values indicate missing or uncertain information."
+    ))
+    panel(mo.vstack(result_views, gap=0.65), "cm-table-panel")
 
     return
 
@@ -616,7 +713,7 @@ def _(mo):
     """)
     mo.Html(f"""
         <footer class="cm-footer">
-            <div class="cm-footer-title">CareMarket · Data sources and limitations</div>
+            <div class="cm-footer-title">CareMarket: Data sources and limitations</div>
             {source_note}
         </footer>
     """)

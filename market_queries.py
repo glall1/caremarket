@@ -3,8 +3,7 @@
 import duckdb
 
 
-def search_market(county, care, designation, status, minimum):
-
+def county_code(county):
     county_codes = {
         "All counties": "All",
         "Miami-Dade": "12086",
@@ -12,8 +11,11 @@ def search_market(county, care, designation, status, minimum):
         "Palm Beach": "12099",
     }
 
-    code = county_codes[county]
+    return county_codes[county]
 
+
+def market_filter(county, care, designation, status, minimum):
+    code = county_code(county)
     filters = """
         WHERE (h.county_fips = ? OR ? = 'All')
           AND h.healthcare_type = ?
@@ -36,6 +38,13 @@ def search_market(county, care, designation, status, minimum):
         code, code, care, status, status,
         designation, designation, minimum,
     ]
+
+    return filters, params
+
+
+def search_market(county, care, designation, status, minimum):
+    code = county_code(county)
+    filters, params = market_filter(county, care, designation, status, minimum)
 
     joined = """
         FROM healthcare_shortages AS h
@@ -113,3 +122,43 @@ def search_market(county, care, designation, status, minimum):
 
     return after, summary, matches, economic, status_rows
 
+
+
+def market_details(county, care, designation, status, minimum):
+    """SQL facts for the full filtered search and all current care types."""
+    code = county_code(county)
+    filters, params = market_filter(county, care, designation, status, minimum)
+
+    with duckdb.connect("db/database.duckdb", read_only=True) as con:
+        # Aggregate every matching record, not just the first 100 in the table.
+        fte = con.execute("""
+            SELECT COUNT(*),
+                   SUM(h.provider_shortage_fte),
+                   COUNT(*) - COUNT(h.provider_shortage_fte)
+            FROM healthcare_shortages AS h
+        """ + filters, params).fetchone()
+
+        # Comparison scope is county only and always Current, regardless of
+        # the chosen care, status, designation type or score threshold.
+        rows = con.execute("""
+            SELECT healthcare_type,
+                   COUNT(*),
+                   COUNT(*) FILTER (WHERE status = 'Proposed For Withdrawal'),
+                   SUM(provider_shortage_fte),
+                   COUNT(*) - COUNT(provider_shortage_fte)
+            FROM healthcare_shortages
+            WHERE (county_fips = ? OR ? = 'All')
+              AND status_group = 'Current'
+            GROUP BY healthcare_type
+        """, [code, code]).fetchall()
+
+    by_care = {}
+    for row in rows:
+        by_care[row[0]] = row
+
+    comparison = []
+    for care_type in ["Primary Care", "Dental", "Mental Health"]:
+        # A missing category has no records, not a measured zero FTE shortage.
+        comparison.append(by_care.get(care_type, (care_type, 0, 0, None, 0)))
+
+    return fte, comparison

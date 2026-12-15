@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from ai_helpers import extract_filters, interpret_market, market_facts
-from market_queries import search_market
+from market_queries import market_details, search_market
 
 # Expected values were independently checked against the cleaned data.
 cases = [
@@ -40,14 +40,25 @@ cases = [
     },
 ]
 
-if len(sys.argv) > 1:
-    selected_case = sys.argv[1].upper()
+simulated = "--mock" in sys.argv
+if simulated:
+    from verify_feedback import simulated_ai
+    patch("ai_helpers.ask_ai", side_effect=simulated_ai).start()
+
+case_args = []
+for argument in sys.argv[1:]:
+    if argument != "--mock":
+        case_args.append(argument)
+
+if case_args:
+    selected_case = case_args[0].upper()
     cases = [case for case in cases if case["name"].startswith(selected_case + ".")]
 
 log_path = Path("AI-verification.md")
 lines = [
     "\n## Retest run — " + datetime.now().astimezone().isoformat(timespec="seconds"),
-    "Live database; OpenRouter for tests with matches. Manual filters for C and D.",
+    ("Real database; simulated AI fixtures (not live OpenRouter)." if simulated else
+     "Live database; OpenRouter for tests with matches. Manual filters for C and D."),
     "SQL numbers and caveats are fixed text; AI prose is logged separately.",
 ]
 passed = 0
@@ -105,9 +116,13 @@ for case in cases:
             and statuses.get("Withdrawn", 0) == 0
         )
 
-        facts = market_facts(filters, summary, status_rows)
+        fte, comparison = market_details(
+            filters["county"], filters["healthcare_type"], filters["designation_type"],
+            filters["status"], filters["minimum_score"],
+        )
+        facts = market_facts(filters, summary, status_rows, fte, comparison)
         lines.append("\n**Fixed database text:**")
-        for key in ["summary", "status_breakdown", "county_note", "population_caveat", "advisory"]:
+        for key in ["summary", "status_breakdown", "fte", "comparison", "county_note", "population_caveat", "advisory"]:
             if facts[key]:
                 lines.append(facts[key])
 
@@ -135,15 +150,15 @@ for case in cases:
         if total == 0:
             # This mock raises if the no-result guard tries to contact the AI.
             with patch("ai_helpers.ask_ai", side_effect=AssertionError("Unexpected AI request")) as blocked_ai:
-                interpretation = interpret_market(filters, summary, economics, status_rows)
+                interpretation = interpret_market(filters, summary, economics, status_rows, fte, comparison)
                 checks["No AI call on zero results"] = (
                     interpretation is None and not blocked_ai.called
                 )
             checks["Clear no-match message"] = "No matches" in facts["summary"]
             lines.append("\n**AI interpretation:** Not requested (no matches).")
         else:
-            interpretation = interpret_market(filters, summary, economics, status_rows)
-            lines.append("\n**Actual AI interpretation and next steps:**")
+            interpretation = interpret_market(filters, summary, economics, status_rows, fte, comparison)
+            lines.append("\n**AI interpretation and next steps (see mode above):**")
             lines.append(interpretation or "(Empty)")
             # The helper validates sentence count, number-free text and steps.
             checks["AI response format"] = bool(

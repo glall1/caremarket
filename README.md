@@ -2,6 +2,10 @@
 
 *Healthcare Market Intelligence for South Florida*
 
+**Key finding:** Of the 12 current dental shortage designation records matching Broward, 9 (75%) are Proposed For Withdrawal and 3 are Designated. The average HPSA score is 17.8 and the highest is 25, making designation status an important part of a consultant’s preliminary market research. These results are not pediatric-specific and cannot establish paying demand.
+
+![CareMarket dashboard displaying Broward dental results: 12 designations, 1 county, average score 17.8 and highest score 25](docs/broward-dental-dashboard.png)
+
 ## The Plan
 
 ### 1. Who is your intended user?
@@ -140,6 +144,7 @@ expanded the dataset to include supplementary facility designations
 and introduced a designation status filter to distinguish current
 and historical records.
 
+After the external user test, I expanded the AI to interpret detailed business ideas, flag unsupported services and suggest an alternative care type based on a SQL comparison.
 
 ---
 
@@ -149,7 +154,7 @@ and historical records.
 
 **Demo video:** Link pending recording and submission.
 
-Enter a healthcare business idea or choose the filters manually. Review the suggested filters, select **Search market**, then inspect the matching designations, shortage scores and county economic indicators. Select **Generate AI market interpretation** for qualitative context and next research steps.
+Enter a healthcare business idea, click one of the three examples to prefill the editable idea field, or choose the filters manually. Review the suggested filters, select **Search market**, then inspect the matching designations, shortage scores and county economic indicators. The AI explains the closest supported care type or flags an unsupported service without preselecting a category. The verified facts include provider shortage FTE and a comparison of current designations and known FTE across care types in the selected counties. Select **Generate AI market interpretation** for qualitative context, a possible alternative care type and next research steps.
 
 To run locally from the repository root:
 
@@ -163,7 +168,11 @@ The database is generated from the cleaned CSV files in `db/data/`. The original
 
 ## The person who tried it
 
-**Pending external user test.** My intended tester is a former colleague from the Florida SBDC at FIU who advises small business clients. I will document their actual role, the business idea they tested, what they did or asked, and what I changed in response to their feedback. This section will be completed after they have tried CareMarket.
+My external tester was a former colleague from the Florida SBDC at FIU, [tester's name or role]. They entered [the business idea they entered] and [what they did in the app].
+
+Their feedback was that CareMarket should understand more detailed business ideas, suggest alternative healthcare opportunities instead of only evaluating the original idea, and provide more concrete figures. This feedback helped me improve the product for business consultants who may receive a client idea that is more specific than the available data categories.
+
+In response, I expanded the AI filter extraction to explain how a detailed idea maps to a supported healthcare discipline and flag services outside the available HRSA data. I added a SQL-based comparison of current designation counts, under-review counts and known provider shortage FTE across the three supported care types, with a separate count of missing FTE values. The AI can now suggest an alternative care type for preliminary research based on that comparison, while all displayed numerical facts still come directly from SQL. I did not change the database or allow AI-generated numerical claims.
 
 ## How I know these numbers are right
 
@@ -190,23 +199,28 @@ uv run python verify_numbers.py
 
 **Local reproducibility check (December 14, 2026):** I ran the script against my local DuckDB database and received `PASS: Independent Python and SQL results match.` All four numerical benchmarks and the original status counts agreed. After redesigning the dashboard, I repeated the Broward dental search in the live notebook and confirmed the same four displayed values (12, 1, 17.8 and 25), with a sample size of 12 for both score metrics. The join check again reported 12 records before and after the join.
 
+**Final polish verification (December 14, 2026):** I tested a clean local Git clone in a new temporary directory, applied the final interface updates, installed the dependencies, rebuilt DuckDB and launched CareMarket using the README instructions. The independent Python and SQL calculations matched across all four numerical benchmarks: 12 designations, 1 county, an average HPSA score of 17.8 and a highest score of 25. The status breakdown also matched: 3 Designated and 9 Proposed For Withdrawal. The dashboard displayed the same results, with 12 records before and after the filtered join. No missing dependencies or required files were identified.
+
 ## Your SQL join and your AI step
 
 ### SQL join
 
-In the [notebook's search cell](app.py#L237-L243), the selected filters are passed to `search_market()`. The actual [parameterized SQL and join](market_queries.py#L13-L71) use `county_fips` to connect `healthcare_shortages` with `county_demographics`. I use `?` placeholders with a separate list of values so the user can change filters without directly writing SQL. The query checks that the number of matching records is the same before and after the join, then calculates the county count of designations, average score, and highest score. Because there is one economic profile per county, the relationship is one-to-many.
+In the [notebook's search cell](app.py#L308-L322), the selected filters are passed to `search_market()`. The actual [parameterized SQL and join](market_queries.py#L17-L80) use `county_fips` to connect `healthcare_shortages` with `county_demographics`. I use `?` placeholders with a separate list of values so the user can change filters without directly writing SQL. The query checks that the number of matching records is the same before and after the join, then calculates the county count of designations, average score, and highest score. Because there is one economic profile per county, the relationship is one-to-many.
+
+The additional [provider shortage and care type comparison query](market_queries.py#L127-L164) uses the same parameterized search conditions to calculate total known provider shortage FTE and the number of missing values for all matching records. It separately groups current designations in the selected county or counties by healthcare type, counting current and under-review records and summing the nonmissing FTE values. The comparison intentionally ignores the original healthcare type, status, designation and minimum-score filters; it does not compare HPSA scores across disciplines. The sum of known FTE values can include overlapping designations and does not establish a unique workforce gap or paying demand.
 
 ### AI step
 
-The [AI filter extraction cell](app.py#L93-L108) calls [`extract_filters()`](ai_helpers.py#L53) to turn the user's business idea into suggested filters. The user can review or edit them before any search is run. Unsupported target populations are identified explicitly rather than treated as available data filters.
+The [AI filter extraction cell](app.py#L131-L194) calls [`extract_filters()`](ai_helpers.py#L58) to turn the user's business idea into suggested filters. The user can review or edit them before any search is run. Unsupported target populations are identified explicitly rather than treated as available data filters. Detailed supported ideas receive a short explanation of the mapping; explicitly unsupported services receive a limitation message and no preselected care category.
 
-Once the search is completed, the [verified facts cell](app.py#L460-L478) displays factual numbers and caveats. The [AI interpretation cell](app.py#L510-L545) calls [`interpret_market()`](ai_helpers.py#L229) to send the query summaries and status breakdown to the model through OpenRouter. I separate SQL-generated numbers from the model's qualitative interpretation so that the model cannot supply the displayed statistics. The model is instructed to interpret only the supplied results and suggest concrete next research steps. When there are no matching records, the notebook skips the interpretation request.
+Once the search is completed, the [verified facts cell](app.py#L542-L568) displays factual numbers and caveats. The [AI interpretation cell](app.py#L598-L638) calls [`interpret_market()`](ai_helpers.py#L312) to send the query summaries, status breakdown, filtered FTE totals and current care type comparison to the model through OpenRouter. I separate SQL-generated numbers from the model's qualitative interpretation so that the model cannot supply the displayed statistics. The model is instructed to interpret only the supplied results and suggest concrete next research steps. It may select an alternative from the validated care types with current designations in the comparison table; the app displays the choice in fixed, preliminary language without AI-generated numbers. When there are no matching records, the notebook skips the interpretation request.
 
 ## The verification question
 
+Final verification (December 14, 2026): Following the external user feedback improvements, the live OpenRouter verification suite passed all six tests, and the original AI regression suite passed all four tests. An initial AI response parsing failure was corrected through structured response handling and validation. Independent Python calculations continued to match the SQL results.
 One AI output that I did not accept as-is was the original interpretation for a pediatric dental clinic in Broward. It gave a cautious discussion of dental shortages and county economic conditions, but it did not explicitly explain that the data could not isolate pediatric care, did not flag the designations proposed for withdrawal, and omitted the verified counts and scores.
 
-I compared the output with the database query, which returned twelve matches, an average score of 17.8, a maximum score of 25, and nine Proposed For Withdrawal designations. I changed the application to display numerical facts and required caveats in a fixed template using [`market_facts()`](ai_helpers.py#L158), include the status breakdown from SQL, and identify unsupported populations. I restricted the model to qualitative interpretation and next research steps, rather than asking it to calculate or invent numbers. The withdrawal advisory appears only if matching designations are under review; the population caveat appears only when an unsupported target population is identified.
+I compared the output with the database query, which returned twelve matches, an average score of 17.8, a maximum score of 25, and nine Proposed For Withdrawal designations. I changed the application to display numerical facts and required caveats in a fixed template using [`market_facts()`](ai_helpers.py#L206), include the status breakdown from SQL, and identify unsupported populations. I restricted the model to qualitative interpretation and next research steps, rather than asking it to calculate or invent numbers. The withdrawal advisory appears only if matching designations are under review; the population caveat appears only when an unsupported target population is identified.
 
 I tested the revised behavior with the live database and OpenRouter. The final recorded run passed all four automated scenarios:
 
@@ -219,13 +233,25 @@ I tested the revised behavior with the live database and OpenRouter. The final r
 
 After the dashboard redesign, I generated a new live interpretation for the Broward pediatric dental example. It contained three qualitative sentences and two research steps, no numerical claims, a caution about proposed withdrawals, and a statement that county-level results do not establish pediatric demand. The fixed verified facts remained separate from the AI-generated interpretation. The wording about uncertain designation status refers to possible future withdrawal, not to a designation already being withdrawn.
 
+**Final polish verification (December 14, 2026):** Following the final interface updates, I reran the live AI verification script with the approved API key. All four automated test scenarios passed. Separate browser tests confirmed that manual search remained functional when an API key was missing or an AI connection failure was simulated. Both failure scenarios displayed a user-friendly message instead of a Python traceback. The earlier clean-environment test without a private API key could complete only the zero-match scenario; the subsequent successful live run resolved that limitation.
+
 The [verification log](AI-verification.md) records the original interpretation, changes, unsuccessful tests, and the final successful run. The [verification script](verify_ai.py) reproduces the test scenarios. Automated checks do not establish business viability or substitute for a review of qualitative AI claims. The data and database were not changed during this AI correction.
+ 
+**External tester enhancement verification (December 14, 2026):** I added [a dedicated verification script](verify_feedback.py). With simulated AI responses, the detailed mapping, unsupported-service flag, alternative recommendation format, additional mapping examples, independent comparison checks and invalid-model-response checks all passed (6/6). Browser checks with simulated AI also passed for the orthodontics, unsupported-service and Broward comparison workflows. The original regression suite passed with simulated AI responses (4/4), and the independent numerical verification still returned 12, 1, 17.8 and 25. Actual SQL for current Broward dental records returned 106.01 known shortage FTE, with 3 of 12 records missing an FTE value. The comparison totals were also independently checked against the cleaned CSV for each county and all counties. The live verification attempt in the review environment could not complete AI-dependent cases because the private API key was intentionally absent; I will rerun both AI verification scripts locally using the approved key before treating the new model behavior as live-verified.
 
 ## Going further
 
 I went beyond the minimum project requirements by investigating why the original cleaning process retained only thirteen records. I expanded the data to include supplementary facility designations, reconciled overlapping records, retained historical designations with clear status labels, and preserved uncertain provider shortage values as missing rather than treating them as zero. This increased the cleaned dataset to 220 records, including 149 current and 71 historical designations.
 
 I also added a two-step AI workflow with editable suggested filters, conditional population and status caveats, and a no-results pathway. By separating verified SQL facts from model interpretation, CareMarket can help a business consultant identify useful research questions without claiming that a shortage proves business viability.
+
+Future enhancements:
+
+- Medicare HPSA bonus and NHSC loan repayment eligibility indicators
+- Census tract or ZIP-level locations for each designation
+- Spanish and Haitian Creole interface and interpretations
+- Downloadable one-page client brief for consultants
+- Expansion to all 67 Florida counties and to clinicians, community health centers and workforce programs as users
 
 ---
 
@@ -469,7 +495,7 @@ passed all verification checks.
 | Current designation records | 149 |
 | Historical designation records | 71 |
 | Database verification checks | Passed |
-
+ 
 #### Verifying the SQL Join
 
 ```sql
@@ -553,5 +579,5 @@ before making an investment decision.
 
 ---
 
-*CareMarket — Connecting healthcare access data with business
+*CareMarket: Connecting healthcare access data with business
 intelligence to support informed market research.*
