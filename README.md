@@ -149,6 +149,9 @@ After the external user test, I expanded the AI to interpret detailed business i
 ---
 
 ## How to use it
+### Video Walkthrough
+
+[Watch the CareMarket video walkthrough](https://babson.webex.com/babson/ldr.php?RCID=77bd03c72f52f06814c2332c39dc3f42)
 
 **Live application:** [Launch CareMarket](https://caremarket.onrender.com)
 
